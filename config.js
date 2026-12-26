@@ -2,8 +2,8 @@
 // Paste your two IDs between the quotes (see WEBSITE_SETUP.md, steps 4 and 6).
 window.DB_CONFIG = {
   // Google Cloud > Credentials > your "Web application" OAuth client > Client ID
-  clientId: 'PASTE-CLIENT-ID.apps.googleusercontent.com',
+  clientId: '1044243167469-2b4dtp86dvoruph71j6c4pvhtdsnhchn.apps.googleusercontent.com',
 
   // Apps Script > Deploy > Manage deployments > your "API Executable" > Deployment ID
-  deploymentId: 'PASTE-DEPLOYMENT-ID'
+  deploymentId: 'AKfycbwslMFWe9S0emKOveHCq1L9JuQ1vbVyR4xowMhWSSxnR0NdoWgB4r3aHGVTF-gRFyAa'
 };
