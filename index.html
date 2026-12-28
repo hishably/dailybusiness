@@ -1434,6 +1434,75 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 .ph-quick { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; margin-top: 2px; } .ph-quick .btn { flex: 1; min-width: 96px; }
 .ph-dash { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
 @media (min-width: 768px) { .ph-cards { grid-template-columns: repeat(4, 1fr); } }
+
+/* ── Pharmacy dashboard: alerts · today · this month · quick actions · analysis · recent ── */
+.phd-on #ph-dash { display: block; }
+.phd-on #ph-dashwrap { padding: 12px 12px 0; margin-bottom: 0; }      /* in line with the page below it */
+.phd-on .dash-dup, .phd-on .dash-top { display: none; }          /* what the Pharmacy dashboard shows itself is not shown twice */
+.phd-sec { margin-bottom: 16px; }
+.phd-h { font-size: 15px; font-weight: 700; color: var(--text-900); margin: 0 0 8px; }
+.phd-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 8px; }
+.phd-bar .phd-h { margin: 0; } .phd-bar .btn { width: auto; margin: 0; }
+.phd-ic { width: 18px; height: 18px; flex: 0 0 auto; }
+.phd-alerts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.phd-alert { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; text-align: left; font: inherit; color: var(--text-900); background: var(--white);
+  border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px 14px; box-shadow: var(--shadow-sm); cursor: pointer; }
+.phd-alert:hover { border-color: var(--green-600); }
+.phd-alert-t { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; }
+.phd-alert-n { font-size: 28px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.phd-alert-s { font-size: 12.5px; color: var(--text-600); }
+.phd-alert.bad .phd-ic, .phd-alert.bad .phd-alert-n { color: var(--red-700); }
+.phd-alert.warn .phd-ic { color: var(--amber-500); } .phd-alert.warn .phd-alert-n { color: #8A5A00; }
+.phd-alert.soft .phd-ic { color: var(--green-700); }
+.phd-alert.zero .phd-ic, .phd-alert.zero .phd-alert-n { color: var(--text-400); }
+.phd-alert.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 10px; padding: 10px 14px; }
+.phd-alert.wide .phd-alert-n { order: 3; margin-left: auto; font-size: 22px; } .phd-alert.wide .phd-alert-s { order: 2; }
+.phd-off { display: none; margin: 0 0 12px; } .dash-hidden .phd-off { display: block; }
+.dash-hidden .phd-money { display: none; }
+.phd-eye-show { display: none; } .dash-hidden .phd-eye-show { display: inline; } .dash-hidden .phd-eye-hide { display: none; }
+.phd-money { margin-bottom: 16px; }
+.phd-today { background: linear-gradient(150deg, var(--green-800), var(--green-700)); color: var(--white); border-radius: var(--r-lg); padding: 16px 18px; box-shadow: var(--shadow-md); }
+.phd-today-l { font-size: 13px; opacity: .85; }
+.phd-today-v { font-size: 34px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.phd-today-r { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; margin-top: 2px; }
+.phd-today-r > span:first-child { opacity: .85; }
+.phd-badge { background: rgba(255,255,255,.16); color: #C8F7D0; border-radius: 12px; padding: 2px 10px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.phd-badge small { font-size: 11px; font-weight: 500; } .phd-badge.down { color: #FFE0B2; }
+.phd-today-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.22); }
+.phd-today-2 > :only-child { grid-column: 1 / -1; }
+.phd-today-c { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; text-align: left; }
+.phd-today-c span { font-size: 12.5px; opacity: .85; } .phd-today-c b { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+button.phd-today-c { background: none; border: 0; padding: 0; margin: 0; color: inherit; font: inherit; cursor: pointer; }
+.phd-fold { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--shadow-sm); margin-bottom: 16px; }
+.phd-fold > summary { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; cursor: pointer; font-size: 15px; font-weight: 700; color: var(--text-900); list-style: none; }
+.phd-fold > summary::-webkit-details-marker { display: none; }
+.phd-fold > summary::after { content: '▾'; color: var(--text-400); } .phd-fold[open] > summary::after { content: '▴'; }
+.phd-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 14px 14px; }
+.phd-fig { background: var(--green-50); border-radius: var(--r-md); padding: 12px 14px; min-width: 0; } .phd-fig.can-open { cursor: pointer; }
+.phd-fig-l { font-size: 12.5px; color: var(--text-600); }
+.phd-fig-v { font-size: 20px; font-weight: 700; color: var(--green-800); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .phd-fig-v.amount-dr { color: var(--red-700); }
+.phd-note { margin: -4px 14px 12px; }
+.phd-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.phd-act { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 84px; min-width: 0; font: inherit; color: var(--text-900); background: var(--white);
+  border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px 6px; box-shadow: var(--shadow-sm); cursor: pointer; }
+.phd-act:hover { border-color: var(--green-600); }
+.phd-act-i { color: var(--green-800); line-height: 0; } .phd-act-i .phd-ic { width: 26px; height: 26px; }
+.phd-act-l { font-size: 13px; font-weight: 600; text-align: center; line-height: 1.3; }
+.phd-act.main { grid-column: 1 / -1; flex-direction: row; min-height: 52px; gap: 10px; background: var(--green-800); border-color: var(--green-800); color: var(--white); }
+.phd-act.main .phd-act-i { color: var(--white); } .phd-act.main .phd-act-l { font-size: 15px; }
+.phd-an { padding: 0 14px 14px; } .phd-an > .pv:first-child { margin-top: 0; } .phd-an .ps-tops { margin-top: 8px; }
+.phd-an .ps-line { align-items: flex-start; } .phd-an .ps-rank { margin-top: 2px; } .phd-an .ps-name em { display: block; overflow: hidden; text-overflow: ellipsis; }
+.phd-kv { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 5px 0; } .phd-kv + .phd-kv { border-top: 1px solid var(--border); }
+.phd-kv b { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.phd-kind { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--green-800); background: var(--green-100); border-radius: 10px; padding: 0 8px; margin-right: 2px; }
+.ph-filters { margin: 0 0 10px; }
+@media (min-width: 768px) {
+  .phd-alerts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .phd-alert.wide { grid-column: auto; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 14px; }
+  .phd-alert.wide .phd-alert-n { order: 0; margin-left: 0; font-size: 28px; } .phd-alert.wide .phd-alert-s { order: 0; }
+  .phd-figs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .phd-acts { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
 .ph-addways { margin-bottom: 12px; }
 .ph-multi { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; font-size: 13px; }
 .ph-multi-btns { display: flex; gap: 6px; flex-wrap: wrap; } .ph-multi-btns .btn { width: auto; }
@@ -9248,6 +9317,184 @@ function getPharmaExpiry(token) {
   return { today: today, rows: rows, summary: sum, low: low, soonDays: PHARMA_SOON_DAYS_ };
 }
 
+/**
+ * The pharmacy dashboard, in one answer: what needs attention, today, this month, the analysis, what was done last.
+ *
+ * Every figure is worked out here from the shop's own records, by the rules the rest of the app already uses —
+ * sales, profit, dues and stock value are the same numbers the ordinary dashboard and the reports show:
+ *   sales          NetSaleAmount of posted sales, less what customers brought back in the same period
+ *   gross profit   the profit frozen on each sale line (selling price − average cost at the time), less the profit of returned goods
+ *   net profit     gross profit − expenses − stock written off as damaged
+ *   stock value    what the stock cost (weighted average purchase cost) — never the MRP
+ * Any role may ask. Profit, cost and the value of stock go to the admin only, as everywhere else.
+ */
+function getPharmaDashboard(token) {
+  readOnly_();
+  var s = requirePharma_(token), admin = s.role === ROLE_ADMIN;
+  var today = pharmaToday_(), month = today.substring(0, 7);
+  var vmap = getVariantMap_(), sm = getStockMap_(), items = pharmaItems_(), bal = pharmaBalances_(), cmap = getContactMap_();
+  function posted(r) { return r.Status === 'posted'; }
+  function dayBefore(n) { var p = today.split('-'); return fmtDate_(new Date(+p[0], +p[1] - 1, +p[2] - n, 12, 0, 0)); }
+  function who(id) { return (id && cmap[id]) ? cmap[id].Name : ''; }
+  function at(v) { var t = v instanceof Date ? v.getTime() : new Date(v || 0).getTime(); return isNaN(t) ? 0 : t; }
+
+  // ── A. what needs attention: batches by expiry, medicines by stock ──
+  // A batch counts while something of it is left. "Within 90 days" includes those within 30.
+  var al = { expired: { batches: 0, items: {} }, d30: { batches: 0, items: {} }, d90: { batches: 0, items: {} } }, expiredValue = 0, soonValue = 0;
+  function hit(a, b) { a.batches++; a.items[b.variantId] = 1; }
+  bal.list.forEach(function (b) {
+    if (!(b.qty > 0) || !b.expiry || !vmap[b.variantId]) return;
+    var left = pharmaDaysLeft_(b.expiry, today);
+    if (left > PHARMA_SOON_DAYS_) return;
+    var value = b.qty * stockWac_(sm[b.variantId]);
+    if (left < 0) { hit(al.expired, b); expiredValue += value; return; }
+    if (left <= 30) hit(al.d30, b);
+    hit(al.d90, b); soonValue += value;
+  });
+  // The shop's medicines are the products the Pharmacy inventory lists (those with medicine details or a batch),
+  // so each number is the length of the list its card opens.
+  var low = 0, out = 0, inStock = 0, medicines = 0, stockValue = 0;
+  Object.keys(vmap).forEach(function (vid) {
+    var v = vmap[vid]; if (!v.active) return;
+    var st = sm[vid] || { qty: 0, value: 0 };
+    if (st.qty > 0) stockValue += st.value;                       // everything the shop has in stock, as on the ordinary dashboard
+    if (!items[vid] && !bal.byVariant[vid]) return;
+    medicines++;
+    if (st.qty > 0) inStock++; else out++;
+    if (v.minStock > 0 && st.qty <= v.minStock) low++;             // "low" as everywhere in the app: at or below its minimum — also when nothing is left
+  });
+  function alertOf(a) { return { batches: a.batches, items: Object.keys(a.items).length }; }
+  var alerts = { expired: alertOf(al.expired), d30: alertOf(al.d30), d90: alertOf(al.d90), lowStock: low, outOfStock: out };
+
+  // ── B. today, C. this month, and the last seven days ──
+  var sales = getSheetObjects_('Sales').filter(posted), purchases = getSheetObjects_('Purchases').filter(posted), expenses = getSheetObjects_('Expenses').filter(posted);
+  var salesItems = getSheetObjects_('SalesItems');
+  var days = [], dayAt = {}, n;
+  for (n = 6; n >= 0; n--) { var dd = dayBefore(n); dayAt[dd] = days.length; days.push({ date: dd, sales: 0, count: 0 }); }
+  var m = { sales: 0, salesCount: 0, purchases: 0, expenses: 0, grossProfit: 0, damaged: 0 }, t = { purchases: 0, grossProfit: 0 };
+  var monthSale = {}, todaySale = {};
+  sales.forEach(function (r) {
+    var d = fmtDate_(r.Date), net = +r.NetSaleAmount || 0;
+    if (dayAt[d] !== undefined) { days[dayAt[d]].sales += net; days[dayAt[d]].count++; }
+    if (d === today) todaySale[r.SaleID] = true;
+    if (d.indexOf(month) === 0) { m.sales += net; m.salesCount++; monthSale[r.SaleID] = true; }
+  });
+  purchases.forEach(function (r) {
+    var d = fmtDate_(r.Date), cost = +r.TotalLandedCost || 0;
+    if (d === today) t.purchases += cost;
+    if (d.indexOf(month) === 0) m.purchases += cost;
+  });
+  expenses.forEach(function (r) { if (fmtDate_(r.Date).indexOf(month) === 0) m.expenses += +r.Amount || 0; });
+  var adjustments = getSheetObjects_('Adjustments').filter(posted);
+  adjustments.forEach(function (a) { if (a.Type === 'damaged' && fmtDate_(a.Date).indexOf(month) === 0) m.damaged += +a.Amount || 0; });
+  // what was sold this month, per product (the amount of a line is what it brought in: its cost and its profit)
+  var byVariant = {};
+  salesItems.forEach(function (i) {
+    var gp = +i.GrossProfit || 0;
+    if (todaySale[i.SaleID]) t.grossProfit += gp;
+    if (!monthSale[i.SaleID]) return;
+    m.grossProfit += gp;
+    var x = byVariant[i.VariantID] || (byVariant[i.VariantID] = { qty: 0, amount: 0, profit: 0 });
+    x.qty += +i.Quantity || 0; x.amount += gp + (+i.TotalCOGS || 0); x.profit += gp;
+  });
+  // goods brought back come off the sales and the profit of the day they came back
+  var rtMonth = returnTotals_(month + '-01', month + '-31'), rtDay = null;
+  days.forEach(function (d) {
+    var rt = returnTotals_(d.date, d.date);
+    d.sales = roundMoney_(d.sales - rt.revenue);
+    if (d.date === today) rtDay = rt;
+  });
+  m.sales -= rtMonth.revenue; m.grossProfit -= (rtMonth.revenue - rtMonth.cogs);
+  t.grossProfit -= (rtDay.revenue - rtDay.cogs);
+  Object.keys(rtMonth.byVariant).forEach(function (vid) {
+    var x = byVariant[vid], b = rtMonth.byVariant[vid]; if (!x) return;
+    x.qty -= b.soldQty; x.amount -= b.revenue; x.profit -= (b.revenue - b.cogs);
+  });
+
+  var dues = getPartyDues_(), rec = 0, pay = 0;
+  Object.keys(dues.rec).forEach(function (id) { rec += dues.rec[id]; });
+  Object.keys(dues.pay).forEach(function (id) { pay += dues.pay[id]; });
+
+  var dToday = days[6], dYesterday = days[5];
+  var todayOut = { sales: dToday.sales, salesCount: dToday.count, purchases: roundMoney_(t.purchases),
+                   vsYesterday: dYesterday.sales > 0 ? Math.round((dToday.sales - dYesterday.sales) / dYesterday.sales * 100) : null };
+  var monthOut = { sales: roundMoney_(m.sales), salesCount: m.salesCount, purchases: roundMoney_(m.purchases), expenses: roundMoney_(m.expenses),
+                   receivable: roundMoney_(rec), payable: roundMoney_(pay) };
+  if (admin) {
+    todayOut.grossProfit = roundMoney_(t.grossProfit);
+    monthOut.grossProfit = roundMoney_(m.grossProfit);
+    monthOut.damaged = roundMoney_(m.damaged);
+    monthOut.netProfit = roundMoney_(monthOut.grossProfit - monthOut.expenses - monthOut.damaged);
+    monthOut.stockValue = roundMoney_(stockValue);
+  }
+
+  // ── E. the analysis: best sellers, companies, the stock ──
+  var top = Object.keys(byVariant).map(function (vid) {
+    var x = byVariant[vid], v = vmap[vid] || { name: vid, unit: '' };
+    var o = { variantId: vid, name: v.name, unit: v.unit, qty: roundQty_(x.qty), amount: roundMoney_(x.amount) };
+    if (admin) o.profit = roundMoney_(x.profit);
+    return o;
+  }).filter(function (o) { return o.qty > 0 || o.amount > 0; });
+  top.sort(function (a, b) { return b.amount - a.amount || (a.name < b.name ? -1 : 1); });
+  var makers = {}, makerName = {};
+  top.forEach(function (o) {
+    var it = items[o.variantId], name = it ? pharmaText_(it.Manufacturer).trim() : '';
+    if (!name) return;                                            // a product without a company written on it belongs to none
+    var k = nameKey_(name); makerName[k] = makerName[k] || name;
+    var x = makers[k] || (makers[k] = { amount: 0, items: 0 });
+    x.amount += o.amount; x.items++;
+  });
+  var companies = Object.keys(makers).map(function (k) { return { name: makerName[k], amount: roundMoney_(makers[k].amount), items: makers[k].items }; });
+  companies.sort(function (a, b) { return b.amount - a.amount || (a.name < b.name ? -1 : 1); });
+
+  var analytics = { trend: days, topMedicines: top.slice(0, 5), topCompanies: companies.slice(0, 5),
+                    stock: { medicines: medicines, inStock: inStock, outOfStock: out } };
+  if (admin) {
+    analytics.stock.value = roundMoney_(stockValue);
+    analytics.stock.expiredValue = roundMoney_(expiredValue);
+    analytics.stock.soonValue = roundMoney_(soonValue);
+    analytics.margin = monthOut.sales > 0 ? Math.round(monthOut.grossProfit / monthOut.sales * 1000) / 10 : null;      // gross profit as a share of sales, %
+    // what came into the stock and what left it this month, at cost. A cancelled or edited entry takes its own movement back.
+    var mv = { purchased: 0, sold: 0, customerReturns: 0, supplierReturns: 0, adjustedIn: 0, adjustedOut: 0, damaged: 0 };
+    var SIGN = { purchase: ['purchased', 1], purchase_reversal: ['purchased', -1], sale: ['sold', 1], sale_reversal: ['sold', -1],
+                 sale_return: ['customerReturns', 1], sale_return_reversal: ['customerReturns', -1],
+                 purchase_return: ['supplierReturns', 1], purchase_return_reversal: ['supplierReturns', -1], damaged: ['damaged', 1] };
+    getSheetObjects_('StockLedger').forEach(function (r) {
+      if (fmtDate_(r.Date).indexOf(month) !== 0) return;
+      var cost = +r.TotalCost || 0, k = SIGN[r.MovementType];
+      if (k) mv[k[0]] += k[1] * cost;
+      else if (r.MovementType === 'adjustment') { if (+r.QuantityIn > 0) mv.adjustedIn += cost; else mv.adjustedOut += cost; }
+    });
+    Object.keys(mv).forEach(function (k) { mv[k] = roundMoney_(mv[k]); });
+    analytics.movement = mv;
+  }
+
+  // ── F. what was done last ──
+  var recent = [];
+  sales.forEach(function (r) { recent.push({ type: 'sales', id: r.SaleID, date: fmtDate_(r.Date), at: at(r.CreatedAt),
+    title: r.InvoiceNumber + ' · ' + (who(r.CustomerID) || 'খুচরা গ্রাহক'), amount: roundMoney_(+r.TotalReceivable || 0) }); });
+  purchases.forEach(function (r) { recent.push({ type: 'purchases', id: r.PurchaseID, date: fmtDate_(r.Date), at: at(r.CreatedAt),
+    title: who(r.SupplierID), ref: pharmaText_(r.InvoiceRef), amount: roundMoney_(+r.TotalLandedCost || 0) }); });
+  getSheetObjects_('Returns').filter(posted).forEach(function (r) { recent.push({ type: 'returns', kind: r.Type === 'purchaseReturn' ? 'purchaseReturn' : 'saleReturn',
+    id: r.ReturnID, date: fmtDate_(r.Date), at: at(r.CreatedAt), title: who(r.ContactID), amount: roundMoney_(+r.TotalReturnAmount || 0) }); });
+  adjustments.forEach(function (a) {
+    var v = vmap[a.VariantID]; if (!v) return;                    // (an adjustment of money, not of stock, has no product)
+    var o = { type: 'stock', kind: a.Type === 'damaged' ? 'damaged' : 'adjustment', id: a.AdjustmentID, date: fmtDate_(a.Date), at: at(a.CreatedAt),
+              title: v.name, note: pharmaText_(a.Reason), qty: roundQty_(+a.Quantity || 0), unit: v.unit };
+    if (admin) o.amount = roundMoney_(Math.abs(+a.Amount || 0));
+    recent.push(o);
+  });
+  expenses.forEach(function (r) { if (!r.LinkedTransactionID) recent.push({ type: 'expenses', id: r.ExpenseID, date: fmtDate_(r.Date), at: at(r.CreatedAt),
+    title: pharmaText_(r.Category), amount: roundMoney_(+r.Amount || 0) }); });
+  getSheetObjects_('Payments').filter(posted).forEach(function (r) { recent.push({ type: 'payments', kind: pharmaText_(r.Type), id: r.PaymentID, date: fmtDate_(r.Date), at: at(r.CreatedAt),
+    title: who(r.ContactID), amount: roundMoney_(+r.Amount || 0) }); });
+  recent.sort(function (a, b) { return a.date !== b.date ? (a.date < b.date ? 1 : -1) : (b.at - a.at || String(b.id).localeCompare(String(a.id))); });
+  recent = recent.slice(0, 10);
+  recent.forEach(function (r) { delete r.at; });
+
+  return { isAdmin: admin, date: today, month: month, alerts: alerts, today: todayOut, monthly: monthOut, analytics: analytics, recent: recent };
+}
+
 // ── inventory: add a medicine of the master, match a product ──
 
 function pharmaMed_(med) {
@@ -12809,7 +13056,7 @@ saveAssistant = function (token, d) {
 // passcode is taken in its scrambled form. No temporary number is noted: the device shows the entry as it made it.
 function offlineCarry_() { _replay = { ids: {}, inv: [], ref: '', at: '' }; }
 
-return {_accountBalances_:_accountBalances_,listAccounts:listAccounts,saveAccount:saveAccount,setAccountStatus:setAccountStatus,getAccountLedger:getAccountLedger,getAssistants:getAssistants,saveAssistant:saveAssistant,setAssistantStatus:setAssistantStatus,getAssistantNames:getAssistantNames,_checkAssistantLogin_:_checkAssistantLogin_,writeAuditLog_:writeAuditLog_,getAuditLog:getAuditLog,hashPasscode_:hashPasscode_,_hashEmail_:_hashEmail_,getGoogleUser:getGoogleUser,_regKey_:_regKey_,_loadReg_:_loadReg_,_saveReg_:_saveReg_,_getOrCreateAppFolder_:_getOrCreateAppFolder_,_genBizId_:_genBizId_,_requireGoogle_:_requireGoogle_,_findBiz_:_findBiz_,getUserBusinesses:getUserBusinesses,createBusiness:createBusiness,setupBusiness:setupBusiness,loginBusiness:loginBusiness,logout:logout,validateDeviceToken:validateDeviceToken,refreshSession:refreshSession,requireSession_:requireSession_,requireStaff_:requireStaff_,changePasscode:changePasscode,renameBusiness:renameBusiness,_backupKey_:_backupKey_,_backupEnabledKey_:_backupEnabledKey_,_backup2Key_:_backup2Key_,setSecondaryBackupAccount:setSecondaryBackupAccount,_getOrCreateBizBackupFolder_:_getOrCreateBizBackupFolder_,_getOrCreateSubFolder_:_getOrCreateSubFolder_,_backupDay_:_backupDay_,_backupWeek_:_backupWeek_,_scanBackupFolder_:_scanBackupFolder_,_loadBackupIndex_:_loadBackupIndex_,_saveBackupIndex_:_saveBackupIndex_,backupRetention_:backupRetention_,_trashBackupFiles_:_trashBackupFiles_,_createOneBizBackup_:_createOneBizBackup_,createBackup:createBackup,listBackups:listBackups,getBackupStatus:getBackupStatus,getBackupFile:getBackupFile,restoreFromBackup:restoreFromBackup,_restoreSharing_:_restoreSharing_,enableAutoBackup:enableAutoBackup,disableAutoBackup:disableAutoBackup,autoBackupIfDue:autoBackupIfDue,checkSpreadsheetHealth:checkSpreadsheetHealth,recoverFromLatestBackup:recoverFromLatestBackup,_writeAppMeta_:_writeAppMeta_,discoverMyBusinesses:discoverMyBusinesses,reRegisterBusiness:reRegisterBusiness,getProductGroups:getProductGroups,saveProductGroup:saveProductGroup,locationMap_:locationMap_,putLocation_:putLocation_,getLocations:getLocations,saveLocation:saveLocation,parseRoles_:parseRoles_,assertPhoneFree_:assertPhoneFree_,quickAddContact:quickAddContact,getContacts:getContacts,getContactDetail:getContactDetail,saveContact:saveContact,setContactStatus:setContactStatus,seedCouriers_:seedCouriers_,ensureCouriers_:ensureCouriers_,getCourierMap_:getCourierMap_,courierRefList_:courierRefList_,saveCourier:saveCourier,setCourierStatus:setCourierStatus,courierCheck_:courierCheck_,trackingText_:trackingText_,activeParcelOf_:activeParcelOf_,parcelOfReturn_:parcelOfReturn_,createParcel_:createParcel_,parcelView_:parcelView_,parcelStatusMap_:parcelStatusMap_,parcelOfSale_:parcelOfSale_,assertSaleFreeOfParcel_:assertSaleFreeOfParcel_,cancelParcelOfSale_:cancelParcelOfSale_,moveParcelAfterEdit_:moveParcelAfterEdit_,saveParcel:saveParcel,setParcelStatus:setParcelStatus,parcelMoney_:parcelMoney_,courierTotals_:courierTotals_,getCourierPage:getCourierPage,getCourierDues:getCourierDues,saveCourierSettlement:saveCourierSettlement,getCourierSettlement:getCourierSettlement,reverseCourierSettlement:reverseCourierSettlement,parcelSearch_:parcelSearch_,getDashboard:getDashboard,setActiveSpreadsheet_:setActiveSpreadsheet_,getSheet:getSheet,sheet_:sheet_,_initAllSheets_:_initAllSheets_,generateId:generateId,_maxExistingId_:_maxExistingId_,stampActor_:stampActor_,appendRow_:appendRow_,appendRows_:appendRows_,readOnly_:readOnly_,getSheetRows_:getSheetRows_,getSheetObjects_:getSheetObjects_,findRowById_:findRowById_,updateRowFields_:updateRowFields_,setTextCell_:setTextCell_,ensureHeaders_:ensureHeaders_,seedSettings_:seedSettings_,seedAccounts_:seedAccounts_,seedContacts_:seedContacts_,seedProducts_:seedProducts_,seedPartners_:seedPartners_,seedProfitRules_:seedProfitRules_,getActiveProducts:getActiveProducts,getActiveAccounts:getActiveAccounts,getContactsByRole:getContactsByRole,getNextInvoiceNumber:getNextInvoiceNumber,saveExpense:saveExpense,getExpenses:getExpenses,reverseExpense:reverseExpense,editExpense:editExpense,exStatus_:exStatus_,exIn_:exIn_,exNewest_:exNewest_,exText_:exText_,exNum_:exNum_,allSheets_:allSheets_,exportFileStamp_:exportFileStamp_,safeFileName_:safeFileName_,exportJson_:exportJson_,exportData:exportData,getTransactions:getTransactions,lastPrices_:lastPrices_,inPeriod_:inPeriod_,getProductReport:getProductReport,getPartyReport:getPartyReport,addStockCore_:addStockCore_,saveBulk:saveBulk,searchAll:searchAll,getSearchReport:getSearchReport,getStockInfo_:getStockInfo_,getStockReport:getStockReport,addStockMove_:addStockMove_,addAccountMove_:addAccountMove_,postExpenseFee_:postExpenseFee_,getAccountBalances:getAccountBalances,validateInvestor_:validateInvestor_,recordInvestorPurchase_:recordInvestorPurchase_,cancelInvestorPurchase_:cancelInvestorPurchase_,investorOfPurchase_:investorOfPurchase_,itemProfitLots_:itemProfitLots_,itemProfitByPartner_:itemProfitByPartner_,itemProfitShares_:itemProfitShares_,getInvestorItemProfit:getInvestorItemProfit,invoiceSettings_:invoiceSettings_,getInvoiceSettings:getInvoiceSettings,saveInvoiceSettings:saveInvoiceSettings,getInvoiceData:getInvoiceData,pharmaAiKey_:pharmaAiKey_,pharmaAiKeyOk_:pharmaAiKeyOk_,pharmaAiUsageKey_:pharmaAiUsageKey_,pharmaAiUsed_:pharmaAiUsed_,pharmaAiSweep_:pharmaAiSweep_,getPharmaScanStatus:getPharmaScanStatus,pharmaSaveAiKey:pharmaSaveAiKey,pharmaAiKeyMsg_:pharmaAiKeyMsg_,pharmaJsonSchema_:pharmaJsonSchema_,pharmaJsonText_:pharmaJsonText_,pharmaNum_:pharmaNum_,pharmaScanInvoice:pharmaScanInvoice,pharmaImportScan:pharmaImportScan,parseDate_:parseDate_,fmtDate_:fmtDate_,allocate_:allocate_,getVariantMap_:getVariantMap_,getUnitMap_:getUnitMap_,unitsFor_:unitsFor_,altUnit_:altUnit_,getContactMap_:getContactMap_,getAccountMap_:getAccountMap_,requireAccount_:requireAccount_,cashAccountId_:cashAccountId_,contactsByRole_:contactsByRole_,accRow_:accRow_,accIn_:accIn_,accOut_:accOut_,postAccRows_:postAccRows_,createExpense_:createExpense_,postFee_:postFee_,reverseExpenseRow_:reverseExpenseRow_,reverseLinkedExpenses_:reverseLinkedExpenses_,stockRow_:stockRow_,getStockMap_:getStockMap_,stockWac_:stockWac_,assertStock_:assertStock_,appendHeader_:appendHeader_,markPosted_:markPosted_,listPendingTransactions:listPendingTransactions,getPartyDues_:getPartyDues_,hasActivePayments_:hasActivePayments_,hasReturns_:hasReturns_,markLinkedExpensesReplaced_:markLinkedExpensesReplaced_,changeSummary_:changeSummary_,lineChangePairs_:lineChangePairs_,listTx_:listTx_,getRefData:getRefData,activeEmail_:activeEmail_,licenseNorm_:licenseNorm_,licenseShow_:licenseShow_,licenseProp_:licenseProp_,licenseNew_:licenseNew_,createLicenseKeys:createLicenseKeys,listLicenseKeys:listLicenseKeys,cancelLicenseKey:cancelLicenseKey,redeemLicenseKey:redeemLicenseKey,playAccountTag_:playAccountTag_,playProductOf_:playProductOf_,b64url_:b64url_,playAccessToken_:playAccessToken_,playCall_:playCall_,playLookup_:playLookup_,playPurchase:playPurchase,playSetSub_:playSetSub_,playRefreshIfDue_:playRefreshIfDue_,freeDeviceProp_:freeDeviceProp_,deviceId_:deviceId_,deviceMoveWait_:deviceMoveWait_,deviceGate_:deviceGate_,deviceSession_:deviceSession_,moveFreeDevice:moveFreeDevice,resetFreeDevice:resetFreeDevice,mkClean_:mkClean_,mkLower_:mkLower_,mkMakerTrim_:mkMakerTrim_,mkMakerKey_:mkMakerKey_,mkMakersAlike_:mkMakersAlike_,mkIngredientKey_:mkIngredientKey_,mkSplitGeneric_:mkSplitGeneric_,mkGenericKey_:mkGenericKey_,mkGenericName_:mkGenericName_,mkNum_:mkNum_,mkParseStrength_:mkParseStrength_,mkAmount_:mkAmount_,mkStrengthKey_:mkStrengthKey_,mkFormParts_:mkFormParts_,mkFormsRelated_:mkFormsRelated_,mkFormsAgree_:mkFormsAgree_,mkBrandKey_:mkBrandKey_,mkDistance_:mkDistance_,mkBrandsAlike_:mkBrandsAlike_,mkRecordKeys_:mkRecordKeys_,medPointer_:medPointer_,medSavePointer_:medSavePointer_,medSS_:medSS_,medSheet_:medSheet_,medRows_:medRows_,medCol_:medCol_,medWriteAll_:medWriteAll_,medWriteRows_:medWriteRows_,medAppend_:medAppend_,medMeta_:medMeta_,medNextIds_:medNextIds_,medNow_:medNow_,medOwnerEmail_:medOwnerEmail_,medAmIOwner:medAmIOwner,medAdminCreate:medAdminCreate,medAdminStatus:medAdminStatus,medPublish:medPublish,requirePharma_:requirePharma_,medManifest:medManifest,medFileText_:medFileText_,medPart:medPart,medInfoPart:medInfoPart,offlineFns_:offlineFns_,offlinePull:offlinePull,offlineHash_:offlineHash_,offlineDelta_:offlineDelta_,offlineReplay:offlineReplay,onlineWrite:onlineWrite,offlineSeen_:offlineSeen_,offlineShort_:offlineShort_,offlineRecent_:offlineRecent_,offlineRoleName_:offlineRoleName_,offlineReplayState_:offlineReplayState_,offlineNextId_:offlineNextId_,offlinePassHash_:offlinePassHash_,offlineKeepTag_:offlineKeepTag_,offlineSaleNotes_:offlineSaleNotes_,ymdAdd_:ymdAdd_,ymdDiff_:ymdDiff_,getPageSummary:getPageSummary,_shrKey_:_shrKey_,_loadShared_:_loadShared_,_saveShared_:_saveShared_,cleanEmail_:cleanEmail_,sharedBusinesses_:sharedBusinesses_,checkPartnerEmail_:checkPartnerEmail_,setPartnerAccess_:setPartnerAccess_,openSharedBusiness:openSharedBusiness,getPartnerPortal:getPartnerPortal,_partnerCapitalMap_:_partnerCapitalMap_,getPartners:getPartners,getPartners_:getPartners_,savePartner:savePartner,getPartnerDetail:getPartnerDetail,saveWithdrawal:saveWithdrawal,reverseWithdrawal:reverseWithdrawal,saveProductFunding:saveProductFunding,savePayment:savePayment,getPaymentsOverview:getPaymentsOverview,getContactDues:getContactDues,reversePayment:reversePayment,pharmaToday_:pharmaToday_,pharmaExpiry_:pharmaExpiry_,pharmaDaysLeft_:pharmaDaysLeft_,pharmaSheetHasRows_:pharmaSheetHasRows_,pharmaItems_:pharmaItems_,pharmaText_:pharmaText_,pharmaBalances_:pharmaBalances_,pharmaFefo_:pharmaFefo_,pharmaLines_:pharmaLines_,pharmaAdjustCtx_:pharmaAdjustCtx_,pharmaAssertSellable_:pharmaAssertSellable_,pharmaOnStock_:pharmaOnStock_,pharmaRememberMrp_:pharmaRememberMrp_,pharmaRef_:pharmaRef_,pharmaInvoiceLines_:pharmaInvoiceLines_,getPharmaInventory:getPharmaInventory,getPharmaBatches:getPharmaBatches,getPharmaExpiry:getPharmaExpiry,pharmaMed_:pharmaMed_,pharmaProductName_:pharmaProductName_,pharmaEnsureItem_:pharmaEnsureItem_,pharmaPutItem_:pharmaPutItem_,pharmaAddToInventory:pharmaAddToInventory,pharmaLinkNew_:pharmaLinkNew_,pharmaBarcode_:pharmaBarcode_,pharmaLinkProduct:pharmaLinkProduct,pharmaAddMany:pharmaAddMany,pharmaSaveItem:pharmaSaveItem,pharmaWriteOff:pharmaWriteOff,pharmaExports_:pharmaExports_,planById_:planById_,_requireOwner_:_requireOwner_,_premKey_:_premKey_,_getPremiumStatus_:_getPremiumStatus_,planLevel_:planLevel_,requirePlan_:requirePlan_,checkPremium:checkPremium,sectionKey_:sectionKey_,sections_:sections_,getSections:getSections,saveSection:saveSection,getMyPlan:getMyPlan,planAnswer_:planAnswer_,getPremiumInfo:getPremiumInfo,activatePremium:activatePremium,grantPlan_:grantPlan_,revokePremium:revokePremium,getProducts:getProducts,groupOf_:groupOf_,syncUnits_:syncUnits_,saveProduct:saveProduct,quickAddProduct:quickAddProduct,setProductStatus:setProductStatus,calculateProfit:calculateProfit,profitCalc_:profitCalc_,payoutsByDetail_:payoutsByDetail_,getDistributions:getDistributions,getDistributionDetail:getDistributionDetail,distributionPlan_:distributionPlan_,previewDistribution:previewDistribution,saveDistribution:saveDistribution,approveDistribution:approveDistribution,cancelDistribution:cancelDistribution,payProfitShare:payProfitShare,reverseProfitPayout:reverseProfitPayout,partnerProfit_:partnerProfit_,savePurchase:savePurchase,getPurchases:getPurchases,getPurchaseDetail:getPurchaseDetail,reversePurchase:reversePurchase,_savePurchaseCore_:_savePurchaseCore_,editPurchase:editPurchase,getProfitLoss:getProfitLoss,getSalesReport:getSalesReport,getDuesReport:getDuesReport,getStockValuation:getStockValuation,getReturns:getReturns,returnsFor_:returnsFor_,getReturnDetail:getReturnDetail,returnedSoFar_:returnedSoFar_,getSaleForReturn:getSaleForReturn,getPurchaseForReturn:getPurchaseForReturn,returnLines_:returnLines_,saveSaleReturn:saveSaleReturn,_saveSaleReturnCore_:_saveSaleReturnCore_,savePurchaseReturn:savePurchaseReturn,reverseReturn:reverseReturn,_reverseReturnCore_:_reverseReturnCore_,returnTotals_:returnTotals_,nextInvoiceNumber_:nextInvoiceNumber_,saveSale:saveSale,getSales:getSales,getSaleDetail:getSaleDetail,reverseSale:reverseSale,_saveSaleCore_:_saveSaleCore_,_reverseSaleCore_:_reverseSaleCore_,editSale:editSale,getSetting_:getSetting_,getSettingNum_:getSettingNum_,getSettingBool_:getSettingBool_,getAllSettings:getAllSettings,updateSetting:updateSetting,_readLogo_:_readLogo_,getBusinessLogo:getBusinessLogo,saveBusinessLogo:saveBusinessLogo,putSetting_:putSetting_,extraExpenseCategories_:extraExpenseCategories_,expenseCategories_:expenseCategories_,addExpenseCategory:addExpenseCategory,userList_:userList_,getUsers:getUsers,saveUserPicture:saveUserPicture,setShowUserPictures:setShowUserPictures,getStockSummary:getStockSummary,getStockHistory:getStockHistory,saveStockAdjustment:saveStockAdjustment,saveVariant:saveVariant,storeRestOn_:storeRestOn_,storeRestFail_:storeRestFail_,storeTransport_:storeTransport_,storeAuth_:storeAuth_,storeRefused_:storeRefused_,storeBusy_:storeBusy_,storeRestError_:storeRestError_,storeReadMany_:storeReadMany_,storeMultipart_:storeMultipart_,storeCreateMany_:storeCreateMany_,storeWrite_:storeWrite_,storeTrashMany_:storeTrashMany_,storeCoerce_:storeCoerce_,storeEncRow_:storeEncRow_,storeDecRows_:storeDecRows_,storeIvHas_:storeIvHas_,storeIvAdd_:storeIvAdd_,storeIvCut_:storeIvCut_,storeOpen_:storeOpen_,storeCreate_:storeCreate_,StoreBook_:StoreBook_,storePartCount_:storePartCount_,storeLastRow_:storeLastRow_,storeBatch_:storeBatch_,StoreSheet_:StoreSheet_,StoreRange_:StoreRange_,storeSnapshot_:storeSnapshot_,storeSnapshotBlob_:storeSnapshotBlob_,storeFromBackup_:storeFromBackup_,storeFolderOf_:storeFolderOf_,storeForget_:storeForget_,plain_:plain_,withLock_:withLock_,storeTx_:storeTx_,nameKey_:nameKey_,validateRequired_:validateRequired_,validatePositiveNum_:validatePositiveNum_,validatePositiveNonZero_:validatePositiveNonZero_,validateDate_:validateDate_,validateEnum_:validateEnum_,sanitizeText_:sanitizeText_,roundMoney_:roundMoney_,roundQty_:roundQty_,roundPrice_:roundPrice_,validatePhone_:validatePhone_,phoneKey_:phoneKey_,whatsappNumber_:whatsappNumber_,xmlEsc_:xmlEsc_,xlsxCol_:xlsxCol_,xlsxSheetNames_:xlsxSheetNames_,xlsxCell_:xlsxCell_,xlsxSheetXml_:xlsxSheetXml_,xlsxBlob_:xlsxBlob_,csvCell_:csvCell_,csvText_:csvText_,csvZipBlob_:csvZipBlob_,offlineCarry_:offlineCarry_};
+return {_accountBalances_:_accountBalances_,listAccounts:listAccounts,saveAccount:saveAccount,setAccountStatus:setAccountStatus,getAccountLedger:getAccountLedger,getAssistants:getAssistants,saveAssistant:saveAssistant,setAssistantStatus:setAssistantStatus,getAssistantNames:getAssistantNames,_checkAssistantLogin_:_checkAssistantLogin_,writeAuditLog_:writeAuditLog_,getAuditLog:getAuditLog,hashPasscode_:hashPasscode_,_hashEmail_:_hashEmail_,getGoogleUser:getGoogleUser,_regKey_:_regKey_,_loadReg_:_loadReg_,_saveReg_:_saveReg_,_getOrCreateAppFolder_:_getOrCreateAppFolder_,_genBizId_:_genBizId_,_requireGoogle_:_requireGoogle_,_findBiz_:_findBiz_,getUserBusinesses:getUserBusinesses,createBusiness:createBusiness,setupBusiness:setupBusiness,loginBusiness:loginBusiness,logout:logout,validateDeviceToken:validateDeviceToken,refreshSession:refreshSession,requireSession_:requireSession_,requireStaff_:requireStaff_,changePasscode:changePasscode,renameBusiness:renameBusiness,_backupKey_:_backupKey_,_backupEnabledKey_:_backupEnabledKey_,_backup2Key_:_backup2Key_,setSecondaryBackupAccount:setSecondaryBackupAccount,_getOrCreateBizBackupFolder_:_getOrCreateBizBackupFolder_,_getOrCreateSubFolder_:_getOrCreateSubFolder_,_backupDay_:_backupDay_,_backupWeek_:_backupWeek_,_scanBackupFolder_:_scanBackupFolder_,_loadBackupIndex_:_loadBackupIndex_,_saveBackupIndex_:_saveBackupIndex_,backupRetention_:backupRetention_,_trashBackupFiles_:_trashBackupFiles_,_createOneBizBackup_:_createOneBizBackup_,createBackup:createBackup,listBackups:listBackups,getBackupStatus:getBackupStatus,getBackupFile:getBackupFile,restoreFromBackup:restoreFromBackup,_restoreSharing_:_restoreSharing_,enableAutoBackup:enableAutoBackup,disableAutoBackup:disableAutoBackup,autoBackupIfDue:autoBackupIfDue,checkSpreadsheetHealth:checkSpreadsheetHealth,recoverFromLatestBackup:recoverFromLatestBackup,_writeAppMeta_:_writeAppMeta_,discoverMyBusinesses:discoverMyBusinesses,reRegisterBusiness:reRegisterBusiness,getProductGroups:getProductGroups,saveProductGroup:saveProductGroup,locationMap_:locationMap_,putLocation_:putLocation_,getLocations:getLocations,saveLocation:saveLocation,parseRoles_:parseRoles_,assertPhoneFree_:assertPhoneFree_,quickAddContact:quickAddContact,getContacts:getContacts,getContactDetail:getContactDetail,saveContact:saveContact,setContactStatus:setContactStatus,seedCouriers_:seedCouriers_,ensureCouriers_:ensureCouriers_,getCourierMap_:getCourierMap_,courierRefList_:courierRefList_,saveCourier:saveCourier,setCourierStatus:setCourierStatus,courierCheck_:courierCheck_,trackingText_:trackingText_,activeParcelOf_:activeParcelOf_,parcelOfReturn_:parcelOfReturn_,createParcel_:createParcel_,parcelView_:parcelView_,parcelStatusMap_:parcelStatusMap_,parcelOfSale_:parcelOfSale_,assertSaleFreeOfParcel_:assertSaleFreeOfParcel_,cancelParcelOfSale_:cancelParcelOfSale_,moveParcelAfterEdit_:moveParcelAfterEdit_,saveParcel:saveParcel,setParcelStatus:setParcelStatus,parcelMoney_:parcelMoney_,courierTotals_:courierTotals_,getCourierPage:getCourierPage,getCourierDues:getCourierDues,saveCourierSettlement:saveCourierSettlement,getCourierSettlement:getCourierSettlement,reverseCourierSettlement:reverseCourierSettlement,parcelSearch_:parcelSearch_,getDashboard:getDashboard,setActiveSpreadsheet_:setActiveSpreadsheet_,getSheet:getSheet,sheet_:sheet_,_initAllSheets_:_initAllSheets_,generateId:generateId,_maxExistingId_:_maxExistingId_,stampActor_:stampActor_,appendRow_:appendRow_,appendRows_:appendRows_,readOnly_:readOnly_,getSheetRows_:getSheetRows_,getSheetObjects_:getSheetObjects_,findRowById_:findRowById_,updateRowFields_:updateRowFields_,setTextCell_:setTextCell_,ensureHeaders_:ensureHeaders_,seedSettings_:seedSettings_,seedAccounts_:seedAccounts_,seedContacts_:seedContacts_,seedProducts_:seedProducts_,seedPartners_:seedPartners_,seedProfitRules_:seedProfitRules_,getActiveProducts:getActiveProducts,getActiveAccounts:getActiveAccounts,getContactsByRole:getContactsByRole,getNextInvoiceNumber:getNextInvoiceNumber,saveExpense:saveExpense,getExpenses:getExpenses,reverseExpense:reverseExpense,editExpense:editExpense,exStatus_:exStatus_,exIn_:exIn_,exNewest_:exNewest_,exText_:exText_,exNum_:exNum_,allSheets_:allSheets_,exportFileStamp_:exportFileStamp_,safeFileName_:safeFileName_,exportJson_:exportJson_,exportData:exportData,getTransactions:getTransactions,lastPrices_:lastPrices_,inPeriod_:inPeriod_,getProductReport:getProductReport,getPartyReport:getPartyReport,addStockCore_:addStockCore_,saveBulk:saveBulk,searchAll:searchAll,getSearchReport:getSearchReport,getStockInfo_:getStockInfo_,getStockReport:getStockReport,addStockMove_:addStockMove_,addAccountMove_:addAccountMove_,postExpenseFee_:postExpenseFee_,getAccountBalances:getAccountBalances,validateInvestor_:validateInvestor_,recordInvestorPurchase_:recordInvestorPurchase_,cancelInvestorPurchase_:cancelInvestorPurchase_,investorOfPurchase_:investorOfPurchase_,itemProfitLots_:itemProfitLots_,itemProfitByPartner_:itemProfitByPartner_,itemProfitShares_:itemProfitShares_,getInvestorItemProfit:getInvestorItemProfit,invoiceSettings_:invoiceSettings_,getInvoiceSettings:getInvoiceSettings,saveInvoiceSettings:saveInvoiceSettings,getInvoiceData:getInvoiceData,pharmaAiKey_:pharmaAiKey_,pharmaAiKeyOk_:pharmaAiKeyOk_,pharmaAiUsageKey_:pharmaAiUsageKey_,pharmaAiUsed_:pharmaAiUsed_,pharmaAiSweep_:pharmaAiSweep_,getPharmaScanStatus:getPharmaScanStatus,pharmaSaveAiKey:pharmaSaveAiKey,pharmaAiKeyMsg_:pharmaAiKeyMsg_,pharmaJsonSchema_:pharmaJsonSchema_,pharmaJsonText_:pharmaJsonText_,pharmaNum_:pharmaNum_,pharmaScanInvoice:pharmaScanInvoice,pharmaImportScan:pharmaImportScan,parseDate_:parseDate_,fmtDate_:fmtDate_,allocate_:allocate_,getVariantMap_:getVariantMap_,getUnitMap_:getUnitMap_,unitsFor_:unitsFor_,altUnit_:altUnit_,getContactMap_:getContactMap_,getAccountMap_:getAccountMap_,requireAccount_:requireAccount_,cashAccountId_:cashAccountId_,contactsByRole_:contactsByRole_,accRow_:accRow_,accIn_:accIn_,accOut_:accOut_,postAccRows_:postAccRows_,createExpense_:createExpense_,postFee_:postFee_,reverseExpenseRow_:reverseExpenseRow_,reverseLinkedExpenses_:reverseLinkedExpenses_,stockRow_:stockRow_,getStockMap_:getStockMap_,stockWac_:stockWac_,assertStock_:assertStock_,appendHeader_:appendHeader_,markPosted_:markPosted_,listPendingTransactions:listPendingTransactions,getPartyDues_:getPartyDues_,hasActivePayments_:hasActivePayments_,hasReturns_:hasReturns_,markLinkedExpensesReplaced_:markLinkedExpensesReplaced_,changeSummary_:changeSummary_,lineChangePairs_:lineChangePairs_,listTx_:listTx_,getRefData:getRefData,activeEmail_:activeEmail_,licenseNorm_:licenseNorm_,licenseShow_:licenseShow_,licenseProp_:licenseProp_,licenseNew_:licenseNew_,createLicenseKeys:createLicenseKeys,listLicenseKeys:listLicenseKeys,cancelLicenseKey:cancelLicenseKey,redeemLicenseKey:redeemLicenseKey,playAccountTag_:playAccountTag_,playProductOf_:playProductOf_,b64url_:b64url_,playAccessToken_:playAccessToken_,playCall_:playCall_,playLookup_:playLookup_,playPurchase:playPurchase,playSetSub_:playSetSub_,playRefreshIfDue_:playRefreshIfDue_,freeDeviceProp_:freeDeviceProp_,deviceId_:deviceId_,deviceMoveWait_:deviceMoveWait_,deviceGate_:deviceGate_,deviceSession_:deviceSession_,moveFreeDevice:moveFreeDevice,resetFreeDevice:resetFreeDevice,mkClean_:mkClean_,mkLower_:mkLower_,mkMakerTrim_:mkMakerTrim_,mkMakerKey_:mkMakerKey_,mkMakersAlike_:mkMakersAlike_,mkIngredientKey_:mkIngredientKey_,mkSplitGeneric_:mkSplitGeneric_,mkGenericKey_:mkGenericKey_,mkGenericName_:mkGenericName_,mkNum_:mkNum_,mkParseStrength_:mkParseStrength_,mkAmount_:mkAmount_,mkStrengthKey_:mkStrengthKey_,mkFormParts_:mkFormParts_,mkFormsRelated_:mkFormsRelated_,mkFormsAgree_:mkFormsAgree_,mkBrandKey_:mkBrandKey_,mkDistance_:mkDistance_,mkBrandsAlike_:mkBrandsAlike_,mkRecordKeys_:mkRecordKeys_,medPointer_:medPointer_,medSavePointer_:medSavePointer_,medSS_:medSS_,medSheet_:medSheet_,medRows_:medRows_,medCol_:medCol_,medWriteAll_:medWriteAll_,medWriteRows_:medWriteRows_,medAppend_:medAppend_,medMeta_:medMeta_,medNextIds_:medNextIds_,medNow_:medNow_,medOwnerEmail_:medOwnerEmail_,medAmIOwner:medAmIOwner,medAdminCreate:medAdminCreate,medAdminStatus:medAdminStatus,medPublish:medPublish,requirePharma_:requirePharma_,medManifest:medManifest,medFileText_:medFileText_,medPart:medPart,medInfoPart:medInfoPart,offlineFns_:offlineFns_,offlinePull:offlinePull,offlineHash_:offlineHash_,offlineDelta_:offlineDelta_,offlineReplay:offlineReplay,onlineWrite:onlineWrite,offlineSeen_:offlineSeen_,offlineShort_:offlineShort_,offlineRecent_:offlineRecent_,offlineRoleName_:offlineRoleName_,offlineReplayState_:offlineReplayState_,offlineNextId_:offlineNextId_,offlinePassHash_:offlinePassHash_,offlineKeepTag_:offlineKeepTag_,offlineSaleNotes_:offlineSaleNotes_,ymdAdd_:ymdAdd_,ymdDiff_:ymdDiff_,getPageSummary:getPageSummary,_shrKey_:_shrKey_,_loadShared_:_loadShared_,_saveShared_:_saveShared_,cleanEmail_:cleanEmail_,sharedBusinesses_:sharedBusinesses_,checkPartnerEmail_:checkPartnerEmail_,setPartnerAccess_:setPartnerAccess_,openSharedBusiness:openSharedBusiness,getPartnerPortal:getPartnerPortal,_partnerCapitalMap_:_partnerCapitalMap_,getPartners:getPartners,getPartners_:getPartners_,savePartner:savePartner,getPartnerDetail:getPartnerDetail,saveWithdrawal:saveWithdrawal,reverseWithdrawal:reverseWithdrawal,saveProductFunding:saveProductFunding,savePayment:savePayment,getPaymentsOverview:getPaymentsOverview,getContactDues:getContactDues,reversePayment:reversePayment,pharmaToday_:pharmaToday_,pharmaExpiry_:pharmaExpiry_,pharmaDaysLeft_:pharmaDaysLeft_,pharmaSheetHasRows_:pharmaSheetHasRows_,pharmaItems_:pharmaItems_,pharmaText_:pharmaText_,pharmaBalances_:pharmaBalances_,pharmaFefo_:pharmaFefo_,pharmaLines_:pharmaLines_,pharmaAdjustCtx_:pharmaAdjustCtx_,pharmaAssertSellable_:pharmaAssertSellable_,pharmaOnStock_:pharmaOnStock_,pharmaRememberMrp_:pharmaRememberMrp_,pharmaRef_:pharmaRef_,pharmaInvoiceLines_:pharmaInvoiceLines_,getPharmaInventory:getPharmaInventory,getPharmaBatches:getPharmaBatches,getPharmaExpiry:getPharmaExpiry,getPharmaDashboard:getPharmaDashboard,pharmaMed_:pharmaMed_,pharmaProductName_:pharmaProductName_,pharmaEnsureItem_:pharmaEnsureItem_,pharmaPutItem_:pharmaPutItem_,pharmaAddToInventory:pharmaAddToInventory,pharmaLinkNew_:pharmaLinkNew_,pharmaBarcode_:pharmaBarcode_,pharmaLinkProduct:pharmaLinkProduct,pharmaAddMany:pharmaAddMany,pharmaSaveItem:pharmaSaveItem,pharmaWriteOff:pharmaWriteOff,pharmaExports_:pharmaExports_,planById_:planById_,_requireOwner_:_requireOwner_,_premKey_:_premKey_,_getPremiumStatus_:_getPremiumStatus_,planLevel_:planLevel_,requirePlan_:requirePlan_,checkPremium:checkPremium,sectionKey_:sectionKey_,sections_:sections_,getSections:getSections,saveSection:saveSection,getMyPlan:getMyPlan,planAnswer_:planAnswer_,getPremiumInfo:getPremiumInfo,activatePremium:activatePremium,grantPlan_:grantPlan_,revokePremium:revokePremium,getProducts:getProducts,groupOf_:groupOf_,syncUnits_:syncUnits_,saveProduct:saveProduct,quickAddProduct:quickAddProduct,setProductStatus:setProductStatus,calculateProfit:calculateProfit,profitCalc_:profitCalc_,payoutsByDetail_:payoutsByDetail_,getDistributions:getDistributions,getDistributionDetail:getDistributionDetail,distributionPlan_:distributionPlan_,previewDistribution:previewDistribution,saveDistribution:saveDistribution,approveDistribution:approveDistribution,cancelDistribution:cancelDistribution,payProfitShare:payProfitShare,reverseProfitPayout:reverseProfitPayout,partnerProfit_:partnerProfit_,savePurchase:savePurchase,getPurchases:getPurchases,getPurchaseDetail:getPurchaseDetail,reversePurchase:reversePurchase,_savePurchaseCore_:_savePurchaseCore_,editPurchase:editPurchase,getProfitLoss:getProfitLoss,getSalesReport:getSalesReport,getDuesReport:getDuesReport,getStockValuation:getStockValuation,getReturns:getReturns,returnsFor_:returnsFor_,getReturnDetail:getReturnDetail,returnedSoFar_:returnedSoFar_,getSaleForReturn:getSaleForReturn,getPurchaseForReturn:getPurchaseForReturn,returnLines_:returnLines_,saveSaleReturn:saveSaleReturn,_saveSaleReturnCore_:_saveSaleReturnCore_,savePurchaseReturn:savePurchaseReturn,reverseReturn:reverseReturn,_reverseReturnCore_:_reverseReturnCore_,returnTotals_:returnTotals_,nextInvoiceNumber_:nextInvoiceNumber_,saveSale:saveSale,getSales:getSales,getSaleDetail:getSaleDetail,reverseSale:reverseSale,_saveSaleCore_:_saveSaleCore_,_reverseSaleCore_:_reverseSaleCore_,editSale:editSale,getSetting_:getSetting_,getSettingNum_:getSettingNum_,getSettingBool_:getSettingBool_,getAllSettings:getAllSettings,updateSetting:updateSetting,_readLogo_:_readLogo_,getBusinessLogo:getBusinessLogo,saveBusinessLogo:saveBusinessLogo,putSetting_:putSetting_,extraExpenseCategories_:extraExpenseCategories_,expenseCategories_:expenseCategories_,addExpenseCategory:addExpenseCategory,userList_:userList_,getUsers:getUsers,saveUserPicture:saveUserPicture,setShowUserPictures:setShowUserPictures,getStockSummary:getStockSummary,getStockHistory:getStockHistory,saveStockAdjustment:saveStockAdjustment,saveVariant:saveVariant,storeRestOn_:storeRestOn_,storeRestFail_:storeRestFail_,storeTransport_:storeTransport_,storeAuth_:storeAuth_,storeRefused_:storeRefused_,storeBusy_:storeBusy_,storeRestError_:storeRestError_,storeReadMany_:storeReadMany_,storeMultipart_:storeMultipart_,storeCreateMany_:storeCreateMany_,storeWrite_:storeWrite_,storeTrashMany_:storeTrashMany_,storeCoerce_:storeCoerce_,storeEncRow_:storeEncRow_,storeDecRows_:storeDecRows_,storeIvHas_:storeIvHas_,storeIvAdd_:storeIvAdd_,storeIvCut_:storeIvCut_,storeOpen_:storeOpen_,storeCreate_:storeCreate_,StoreBook_:StoreBook_,storePartCount_:storePartCount_,storeLastRow_:storeLastRow_,storeBatch_:storeBatch_,StoreSheet_:StoreSheet_,StoreRange_:StoreRange_,storeSnapshot_:storeSnapshot_,storeSnapshotBlob_:storeSnapshotBlob_,storeFromBackup_:storeFromBackup_,storeFolderOf_:storeFolderOf_,storeForget_:storeForget_,plain_:plain_,withLock_:withLock_,storeTx_:storeTx_,nameKey_:nameKey_,validateRequired_:validateRequired_,validatePositiveNum_:validatePositiveNum_,validatePositiveNonZero_:validatePositiveNonZero_,validateDate_:validateDate_,validateEnum_:validateEnum_,sanitizeText_:sanitizeText_,roundMoney_:roundMoney_,roundQty_:roundQty_,roundPrice_:roundPrice_,validatePhone_:validatePhone_,phoneKey_:phoneKey_,whatsappNumber_:whatsappNumber_,xmlEsc_:xmlEsc_,xlsxCol_:xlsxCol_,xlsxSheetNames_:xlsxSheetNames_,xlsxCell_:xlsxCell_,xlsxSheetXml_:xlsxSheetXml_,xlsxBlob_:xlsxBlob_,csvCell_:csvCell_,csvText_:csvText_,csvZipBlob_:csvZipBlob_,offlineCarry_:offlineCarry_};
 </script>
 <script>// ============================================================
 // Daily Business — offline: a stand-in for Google's Apps Script services ON THE DEVICE.
@@ -17273,10 +17520,10 @@ var Pages = (function () {
         f += '<input type="tel" class="field-input cb-n-phone" inputmode="tel" placeholder="ফোন নম্বর (ঐচ্ছিক)">';
       if (kind === 'product')
         f += '<div class="cb-n-grid"><input type="text" class="field-input cb-n-cat" placeholder="বিভাগ (যেমন: খাদ্য)">' +
-             '<input type="text" class="field-input cb-n-unit" placeholder="একক (kg, L, pcs)">' +
+             '<select class="field-select cb-n-unit" aria-label="একক" onchange="Pages.unitWrite(this)">' + unitOpts(UNIT_FIRST, '', true) + '</select>' +
              '<input type="number" inputmode="decimal" min="0" step="any" class="field-input cb-n-price" placeholder="বিক্রয়মূল্য ৳"></div>';
       if (kind === 'group')
-        f += '<label class="field-label">মূল একক (যে এককে স্টক রাখা হবে)</label><select class="field-select cb-n-base">' + PROD_UNITS.map(function (u) { return '<option value="' + u + '">' + u + '</option>'; }).join('') + '</select>';
+        f += '<label class="field-label">মূল একক (যে এককে স্টক রাখা হবে)</label><select class="field-select cb-n-base">' + unitOpts(UNIT_FIRST) + '</select>';
       if (kind === 'account')
         f += '<select class="field-select cb-n-type"><option value="cash">নগদ</option><option value="mfs">মোবাইল ব্যাংকিং</option><option value="bank">ব্যাংক</option></select>';
       f += '<div class="msg-error cb-n-err" style="display:none"></div>' +
@@ -17913,8 +18160,9 @@ var Pages = (function () {
   function dashHideKey() { return 'db_dashhide_' + (App.bizId() || '') + '_' + (App.role() || ''); }
   function dashHidden() { try { return localStorage.getItem(dashHideKey()) === '1'; } catch (e) { return false; } }
   function dashApply() {
-    var box = $('pg-dashboard'), eye = $('dash-eye'), off = dashHidden();
+    var box = $('pg-dashboard'), eye = $('dash-eye'), off = dashHidden(), pg = $('page-dashboard');
     if (box) box.classList.toggle('dash-hidden', off);
+    if (pg) pg.classList.toggle('dash-hidden', off);            // the Pharmacy dashboard sits above the report, on the same page: the switch hides its money too
     if (eye) eye.textContent = off ? '👁 রিপোর্ট দেখান' : '🙈 রিপোর্ট লুকান';
   }
   function dashReport() {
@@ -18864,13 +19112,13 @@ var Pages = (function () {
     App.call('getDashboard', [], function (d) {
       var k = d.kpi, h = '<div class="dash-top"><span class="dash-top-t">রিপোর্ট</span><button class="btn btn-ghost btn-sm" id="dash-eye" onclick="Pages.dashReport()"></button></div>' +
         '<div class="dash-off form-hint">রিপোর্ট লুকানো আছে — টাকার অঙ্ক এই পর্দায় দেখানো হচ্ছে না।</div><div id="dash-report">' +
-        '<div class="hero"><div class="hero-label">আজকের বিক্রয়</div><div class="hero-val">' + mny(k.salesToday) + '</div>' +
+        '<div class="hero dash-dup"><div class="hero-label">আজকের বিক্রয়</div><div class="hero-val">' + mny(k.salesToday) + '</div>' +
         '<div class="hero-sub">আজ ' + k.salesTodayCount + 'টি বিক্রয় · এই মাসে ' + k.salesMonthCount + 'টি</div></div>' +
-        '<div class="stat-grid">' + stat('মাসের বিক্রয়', mny(k.salesMonth)) + stat('মাসের ক্রয়', mny(k.purchasesMonth)) +
+        '<div class="stat-grid dash-dup">' + stat('মাসের বিক্রয়', mny(k.salesMonth)) + stat('মাসের ক্রয়', mny(k.purchasesMonth)) +
         stat('মাসের খরচ', mny(k.expensesMonth)) + (d.isAdmin ? stat('গ্রস প্রফিট', mny(k.grossProfitMonth)) : stat('মাসের বিক্রয় সংখ্যা', k.salesMonthCount)) + '</div>';
 
       if (d.isAdmin) {
-        h += '<div class="card"><div class="card-title">আনুমানিক নিট লাভ — এই মাস</div><div class="amount ' +
+        h += '<div class="card dash-dup"><div class="card-title">আনুমানিক নিট লাভ — এই মাস</div><div class="amount ' +
           (d.netProfitMonth < 0 ? 'amount-dr' : 'amount-cr') + '" style="font-size:22px">' + mny(d.netProfitMonth) + '</div>' +
           '<div class="form-hint">গ্রস প্রফিট − সব খরচ (ফিসহ) − নষ্ট মাল</div></div>';
         h += '<div class="card"><div class="card-title">হিসাবে টাকা — মোট ' + mny(d.accountsTotal) + '</div>' +
@@ -18880,7 +19128,7 @@ var Pages = (function () {
           }).join('') + '</div>';
       }
 
-      h += '<div class="party-grid" onclick="App.navigateTo(\'payments\')">' +
+      h += '<div class="party-grid dash-dup" onclick="App.navigateTo(\'payments\')">' +
         '<div class="party-box"><h4>আমরা পাব</h4><div class="amount">' + mny(d.receivable) + '</div></div>' +
         '<div class="party-box"><h4>আমরা দেব</h4><div class="amount">' + mny(d.payable) + '</div></div></div>';
 
@@ -18897,9 +19145,9 @@ var Pages = (function () {
         }).join('') + (d.lowCount > d.low.length ? '<div class="form-hint">আরও ' + (d.lowCount - d.low.length) + 'টি কম আছে</div>' : '')
         : '<div class="form-hint">কোনো ' + W() + 'ের স্টক কম নয়।</div>') + '</div>';
 
-      h += '<div class="sec-title">সাম্প্রতিক লেনদেন</div>' + (d.recent.length ? d.recent.map(function (r) {
+      h += '<div class="dash-dup"><div class="sec-title">সাম্প্রতিক লেনদেন</div>' + (d.recent.length ? d.recent.map(function (r) {
         return row("App.navigateTo('" + r.type + "')", '', esc(r.title), dshow(r.date) + ' · ' + r.id, mny(r.amount));
-      }).join('') : '<div class="empty">এখনো কোনো লেনদেন নেই।</div>');
+      }).join('') : '<div class="empty">এখনো কোনো লেনদেন নেই।</div>') + '</div>';
       box.innerHTML = h;
       dashApply();
       rememberDashboard(box);
@@ -19286,7 +19534,36 @@ var Pages = (function () {
   // ══════════════════════════════════════════════════════════
 
   var ROLE_BN_UI = { customer: 'গ্রাহক', supplier: 'সরবরাহকারী', handler: 'বিক্রয় সহকারী' };
-  var PROD_UNITS = ['pcs', 'kg', 'g', 'L', 'ml', 'box', 'packet', 'pata', 'dozen', 'bottle', 'jar', 'bag', 'carton', 'bosta'];
+  // The units a product is kept, bought and sold in — always chosen from a list.
+  // What is stored is the short code (the one every business's data already holds: pcs, kg, L …); the list shows its name.
+  // An ordinary business is offered the general units. In Pharmacy mode the units of a pharmacy come first, the general ones after them.
+  var UNIT_NAMES = { pcs: 'Pcs (পিস)', kg: 'Kg (কেজি)', g: 'Gram (গ্রাম)', L: 'Ltr (লিটার)', ml: 'ml (মিলি)', packet: 'Pack (প্যাকেট)', box: 'Box (বক্স)', dozen: 'Dozen (ডজন)',
+                     bottle: 'Bottle (বোতল)', jar: 'Jar (জার)', bag: 'Bag (ব্যাগ)', carton: 'Carton (কার্টন)', bosta: 'Bosta (বস্তা)', pair: 'Pair (জোড়া)', set: 'Set (সেট)',
+                     m: 'Meter (মিটার)', ft: 'Feet (ফুট)', roll: 'Roll (রোল)', pata: 'Strip (পাতা)', phial: 'Phial (ফাইল)', vial: 'Vial (ভায়াল)', ampoule: 'Ampoule (অ্যাম্পুল)',
+                     tube: 'Tube (টিউব)', sachet: 'Sachet (স্যাশে)', can: 'Can (ক্যান)' };
+  var UNITS_GENERAL = ['pcs', 'kg', 'g', 'L', 'ml', 'packet', 'box', 'dozen', 'bottle', 'jar', 'bag', 'carton', 'bosta', 'pata', 'pair', 'set', 'm', 'ft', 'roll'];
+  var UNITS_PHARMA  = ['pcs', 'pata', 'box', 'bottle', 'phial', 'vial', 'ampoule', 'tube', 'sachet', 'packet', 'can', 'ml', 'g'];
+  var UNIT_FIRST = 'pcs', UNIT_WRITE = '+';
+  function unitName(u) { return UNIT_NAMES[u] || u; }
+  /**
+   * The <option>s of a unit list. cur: the unit chosen now — one that is in no list (written by hand earlier) is kept, as it is.
+   * blank: text of an empty first line, when "nothing chosen" is allowed. write: also offer "write another one" (see unitWrite).
+   */
+  function unitOpts(cur, blank, write) {
+    var main = pmode() ? UNITS_PHARMA : UNITS_GENERAL, rest = pmode() ? UNITS_GENERAL.filter(function (u) { return UNITS_PHARMA.indexOf(u) < 0; }) : [];
+    function opt(u) { return '<option value="' + esc(u) + '"' + (u === cur ? ' selected' : '') + '>' + esc(unitName(u)) + '</option>'; }
+    return (blank ? '<option value="">' + blank + '</option>' : '') + (cur && main.indexOf(cur) < 0 && rest.indexOf(cur) < 0 ? opt(cur) : '') + main.map(opt).join('') +
+      (rest.length ? '<optgroup label="অন্যান্য একক">' + rest.map(opt).join('') + '</optgroup>' : '') +
+      (write ? '<option value="' + UNIT_WRITE + '">＋ অন্য একক লিখুন…</option>' : '');
+  }
+  // "write another one" was chosen: the list gives way to a box, for a unit no list has (হালি, মণ, bundle …)
+  function unitWrite(s) {
+    if (!s || s.value !== UNIT_WRITE) return;
+    var i = document.createElement('input');
+    i.type = 'text'; i.className = s.className.replace('field-select', 'field-input'); i.placeholder = 'একক লিখুন'; i.maxLength = 20; i.setAttribute('autocapitalize', 'off'); i.setAttribute('autocomplete', 'off');
+    s.parentNode.replaceChild(i, s);
+    try { i.focus(); } catch (e) {}
+  }
 
   // ── Contacts ─────────────────────────────────────────────
   function loadContacts(role) {
@@ -19476,7 +19753,7 @@ var Pages = (function () {
     if (hint) hint.textContent = g ? unitText(g) : '';
     if (us) {
       if (g && g.baseUnit) {
-        if (!Array.prototype.some.call(us.options, function (o) { return o.value === g.baseUnit; })) us.insertAdjacentHTML('beforeend', '<option value="' + esc(g.baseUnit) + '">' + esc(g.baseUnit) + '</option>');
+        if (!Array.prototype.some.call(us.options, function (o) { return o.value === g.baseUnit; })) us.insertAdjacentHTML('beforeend', '<option value="' + esc(g.baseUnit) + '">' + esc(unitName(g.baseUnit)) + '</option>');
         us.value = g.baseUnit; us.disabled = true;
       } else us.disabled = false;
       unitBase();
@@ -19496,19 +19773,17 @@ var Pages = (function () {
     });
   }
   function groupForm(i) {
-    var g = i >= 0 ? cache.groups[i] : null, base = g ? (g.baseUnit || g.unitInUse || PROD_UNITS[0]) : PROD_UNITS[0];   // start from the unit its products are already stocked in
-    var units = PROD_UNITS.indexOf(base) >= 0 ? PROD_UNITS : PROD_UNITS.concat([base]);
+    var g = i >= 0 ? cache.groups[i] : null, base = g ? (g.baseUnit || g.unitInUse || UNIT_FIRST) : UNIT_FIRST;   // start from the unit its products are already stocked in
     form = { kind: 'group', id: g ? g.id : '' };
     openModal(g ? 'গ্রুপ সম্পাদনা' : 'নতুন গ্রুপ',
       fg('গ্রুপের নাম *', '<input type="text" id="f-gname" class="field-input" placeholder="যেমন: ট্যাবলেট, সিরাপ, তেল" value="' + esc(g ? g.name : '') + '">') +
       fg('মূল একক * (যে এককে স্টক রাখা হবে)', '<select id="f-unit" class="field-input" onchange="Pages.unitBase()">' +
-        units.map(function (u) { return '<option value="' + esc(u) + '"' + (u === base ? ' selected' : '') + '>' + esc(u) + '</option>'; }).join('') + '</select>',
+        unitOpts(base) + '</select>',
         g && g.products ? 'এই গ্রুপে ' + g.products + 'টি ' + W() + ' আছে; তাদের স্টক যে এককে রাখা, মূল একক সেটিই হতে হবে।' : '') +
       '<div class="sec-title">এই গ্রুপের অন্য একক</div>' +
       '<div class="form-hint">যেমন মূল একক pcs হলে: ১ pata = 10 pcs, ১ box = 100 pcs। দামের ঘর ফাঁকা রাখা যায়।</div>' +
       '<div id="f-units" data-base="' + esc(base) + '"></div>' +
-      '<button class="btn btn-outline btn-sm" onclick="Pages.unitRow()">＋ একক যোগ</button>' +
-      '<datalist id="unit-list">' + PROD_UNITS.map(function (u) { return '<option value="' + u + '">'; }).join('') + '</datalist>',
+      '<button class="btn btn-outline btn-sm" onclick="Pages.unitRow()">＋ একক যোগ</button>',
       saveBtn('গ্রুপ সংরক্ষণ'));
     ((g && g.units) || []).forEach(function (u) { unitRow(u); });
   }
@@ -19520,7 +19795,7 @@ var Pages = (function () {
     form = { kind: 'product', id: id||'' };
     var pv = p && p.variants && p.variants[0];
     var unitSel = '<select id="f-unit" class="field-input" onchange="Pages.unitBase()">' +
-      PROD_UNITS.map(function(u){return '<option value="'+u+'">'+u+'</option>';}).join('') + '</select>';
+      unitOpts(UNIT_FIRST) + '</select>';
     openModal(id ? '' + W() + ' সম্পাদনা' : 'নতুন ' + W() + '',
       fg('' + W() + 'ের নাম *', '<input type="text" id="f-name" class="field-input" autocomplete="off" value="'+esc(p?p.name:'')+'">' +
         ((typeof Pharma !== 'undefined') ? Pharma.listFields() : '')) +          // Pharmacy: the medicine's details — written here, or filled in from the database while the name is typed
@@ -19539,9 +19814,8 @@ var Pages = (function () {
       '<div class="sec-title">অন্য একক (ঐচ্ছিক)</div>' +
       '<div class="form-hint">একই ' + W() + ' বাক্স, প্যাকেট, পাতা, কেজি বা অন্য মাপেও কেনা-বেচা হলে এখানে যোগ করুন। স্টক সবসময় মূল এককে' +
       (pv ? ' (' + esc(pv.unit) + ')' : '') + ' রাখা হয়; প্রতিটি লেনদেনে একক বেছে নেওয়া যাবে।</div>' +
-      '<div id="f-units" data-base="' + esc(pv ? pv.unit : PROD_UNITS[0]) + '"></div>' +
+      '<div id="f-units" data-base="' + esc(pv ? pv.unit : UNIT_FIRST) + '"></div>' +
       '<button class="btn btn-outline btn-sm" onclick="Pages.unitRow()">＋ একক যোগ</button>' +
-      '<datalist id="unit-list">' + PROD_UNITS.map(function (u) { return '<option value="' + u + '">'; }).join('') + '</datalist>' +
       fg('কোথায় রাখা হয় (ঐচ্ছিক)', '<input type="text" id="f-place" class="field-input" placeholder="যেমন: র‍্যাক ২ · তাক খ" value="' + esc(pv ? pv.place || '' : '') + '">') +
       fg('বিবরণ', '<textarea id="f-desc" class="field-textarea">'+esc(p?p.description||'':'')+'</textarea>') +
       fg('নোট', '<textarea id="f-notes" class="field-textarea">'+esc(p?p.notes||'':'')+'</textarea>'),
@@ -19554,7 +19828,7 @@ var Pages = (function () {
   function unitRow(u) {
     var box = $('f-units'); if (!box) return;
     box.insertAdjacentHTML('beforeend', '<div class="u-row"><span>১</span>' +
-      '<input type="text" class="field-input u-name" list="unit-list" placeholder="box" autocapitalize="off" value="' + esc(u ? u.unit : '') + '">' +
+      '<select class="field-input u-name" aria-label="একক" onchange="Pages.unitWrite(this)">' + unitOpts(u ? u.unit : '', 'একক', true) + '</select>' +
       '<span>=</span><input type="number" inputmode="decimal" min="0" step="any" class="field-input u-factor" placeholder="12" value="' + (u ? u.factor : '') + '">' +
       '<span class="u-base">' + esc(box.getAttribute('data-base')) + '</span>' +
       '<input type="number" inputmode="decimal" min="0" step="any" class="field-input u-price" placeholder="দাম ৳" value="' + (u && u.price ? u.price : '') + '">' +
@@ -21027,7 +21301,7 @@ var Pages = (function () {
     askDone: askDone, exportOpen: exportOpen,
     // what the Pharmacy screens (PharmacyUI.html) share with these pages
     ui: { openModal: openModal, closeModal: closeModal, ask: ask, withRef: withRef, ref: function () { return ref; }, refreshRef: refreshRef, fg: fg, sel: sel, kv: kv, row: row, numIn: numIn,
-          people: people, acctList: acctList, defaultAcct: defaultAcct, enhance: enhance, expBtn: expBtn, setForm: function (f) { form = f; }, stat: stat, today: today,
+          people: people, acctList: acctList, defaultAcct: defaultAcct, enhance: enhance, expBtn: expBtn, setForm: function (f) { form = f; }, stat: stat, today: today, visual: visualHtml, dashHidden: dashHidden,
           onVar: onVar, recalc: recalc, addRow: addRow, syncCombos: syncCombos, reload: function () { if (cur) load(cur); } }, cancelReturn: cancelReturn, retAll: retAll, partnerPreview: partnerPreview,
     bulkCat: bulkCat, bulkUnit: bulkUnit, boardTab: boardTab, boardSort: boardSort, boardSearch: boardSearch,
     listSort: listSort, listSearch: listSearch, listCat: listCat,
@@ -21038,7 +21312,7 @@ var Pages = (function () {
     rangePick: rangePick, rangeSet: rangeSet, txPage: txPage, txType: txType, txOpen: txOpen,
     bulkForm: bulkForm, bulkAdd: bulkAdd, bulkDel: bulkDel, bulkVar: bulkVar, bulkCalc: bulkCalc, bulkChannel: bulkChannel,
     priceEdit: priceEdit, channelChanged: channelChanged,
-    invToggle: invToggle, bulkPay: bulkPay, unitRow: unitRow, unitBase: unitBase,
+    invToggle: invToggle, bulkPay: bulkPay, unitRow: unitRow, unitBase: unitBase, unitWrite: unitWrite,
     retCalc: retCalc, groupPicked: groupPicked, groupList: groupList, groupForm: groupForm,
     picChoose: picChoose, picPicked: picPicked, picRemove: picRemove, picShow: picShow, _savePic: savePic,
     dashReport: dashReport,
@@ -21229,7 +21503,8 @@ var Pharma = (function () {
       next();
     }, function (err) { fail((err && err.message) || 'ডাটাবেজ পাওয়া যায়নি।'); });
   }
-  function reset() { DB = null; dbWait = []; dbLoading = false; infoCache = {}; inv = null; owner = null; scan = null; dash.eq = null; dash.stale = true; var w = $('ph-dashwrap'); if (w) w.parentNode.removeChild(w); }
+  function reset() { DB = null; dbWait = []; dbLoading = false; infoCache = {}; inv = null; owner = null; scan = null; dash.eq = null; dash.stale = true; dash.data = null; dash.profit = false; iState.f = ''; xState.f = '';
+    var w = $('ph-dashwrap'); if (w) w.parentNode.removeChild(w); var pg = $('page-dashboard'); if (pg) pg.classList.remove('phd-on'); }
 
   function medOf(i) {
     var d = DB, m = d.meds[i], g = d.generics[m[2]] || [], k = d.makers[m[6]] || [];
@@ -21601,26 +21876,166 @@ var Pharma = (function () {
   //      (same generic, same strength, same form — never "something of the same group")
   //   3. IN THE DATABASE, not in the shop                                         → details, or list it
   // ══════════════════════════════════════════════════════════
-  var dash = { stale: true, eq: null, timer: null };
+  var dash = { stale: true, eq: null, timer: null, data: null, profit: false };
+  // The figures of the last visit are kept on the device, so the dashboard opens on real numbers and corrects them a moment later.
+  function dashStore() { return 'db_phdash_' + (App.bizId() || '') + '_' + (App.role() || ''); }
+  function dashKept() {
+    try { var d = JSON.parse(localStorage.getItem(dashStore()) || 'null'); return d && d.date === ui().today() && d.alerts && d.today && d.monthly && d.analytics ? d : null; } catch (e) { return null; }
+  }
   function dashAlert() {
     var page = $('page-dashboard'), wrap = $('ph-dashwrap');
-    if (!page || !on() || App.role() === 'PARTNER') { if (wrap) wrap.parentNode.removeChild(wrap); return; }
+    if (!page || !on() || App.role() === 'PARTNER') { if (wrap) wrap.parentNode.removeChild(wrap); if (page) page.classList.remove('phd-on'); return; }
     if (!wrap) {
       wrap = document.createElement('div'); wrap.id = 'ph-dashwrap';
       wrap.innerHTML = '<div class="ph-dsearch"><div class="ph-dbar"><input type="search" id="ph-dq" class="field-input" placeholder="💊 ঔষধ খুঁজুন — নাম, জেনেরিক, কোম্পানি, অথবা বারকোড স্ক্যান করুন" autocomplete="off" autocapitalize="off" spellcheck="false">' +
         (window.BarcodeDetector ? '<button type="button" class="btn btn-outline" onclick="Pharma.camScan(\'ph-dq\')" aria-label="ক্যামেরা দিয়ে বারকোড">📷</button>' : '') + '</div><div id="ph-dres"></div></div>' +
-        '<div id="ph-dash" class="ph-alerts ph-dash"></div>';
+        '<div id="ph-dash" class="ph-dash"></div>';
       page.insertBefore(wrap, page.firstChild);
       $('ph-dq').addEventListener('input', function () { clearTimeout(dash.timer); dash.timer = setTimeout(dashSearch, 120); });
       $('ph-dq').addEventListener('keydown', function (e) { if (e.key === 'Escape') { this.value = ''; dashSearch(); } });
     }
     dash.stale = true;                               // stock may have changed since the dashboard was last open
+    dash.profit = false;                             // today's profit is covered again each time the dashboard is opened
     if ($('ph-dq').value) dashSearch();
     var el = $('ph-dash');
-    if (!el.firstElementChild) el.innerHTML = dashCards(null);
-    App.call('getPharmaExpiry', [], function (e) { el.innerHTML = dashCards(e); }, function () {});
+    page.classList.toggle('dash-hidden', !!(ui().dashHidden && ui().dashHidden()));
+    if (!el.firstElementChild || dash.data) { if (!dash.data) dash.data = dashKept(); page.classList.add('phd-on'); el.innerHTML = dashHtml(dash.data); }
+    App.call('getPharmaDashboard', [], function (d) {
+      dash.data = d; page.classList.add('phd-on'); el.innerHTML = dashHtml(d);
+      try { localStorage.setItem(dashStore(), JSON.stringify(d)); } catch (e) {}
+    }, function () {
+      // A script older than this screen does not know the question: then the four cards of before, and the ordinary dashboard in full.
+      dash.data = null; page.classList.remove('phd-on');
+      el.innerHTML = dashCards(null);
+      App.call('getPharmaExpiry', [], function (e) { el.innerHTML = dashCards(e); }, function () {});
+    });
   }
-  // The pharmacy's own figures on the dashboard: what is expired, what expires soon, what runs low — and the three things done most.
+
+  // ── the pharmacy dashboard itself ───────────────────────────
+  //   what needs attention · today · this month · the things done most · the analysis · what was done last
+  // Everything shown comes from getPharmaDashboard (the shop's own records); nothing is made up here.
+  var IC = {
+    warn:    '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    clock:   '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/><path d="M12 12.5v3l2 1.2"/>',
+    cal:     '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/>',
+    boxlow:  '<path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+    boxout:  '<path d="M21 10V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l2-1.1"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/><path d="m17 14 5 5M22 14l-5 5"/>',
+    cart:    '<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 8H6.1"/>',
+    barcode: '<path d="M3 5v14M6.5 5v14M10 5v10M13 5v14M16.5 5v10M21 5v14M10 18.5h.01M16.5 18.5h.01"/>',
+    scan:    '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/>',
+    truck:   '<path d="M2 5h12v11H2z"/><path d="M14 9h4l4 4v3h-8z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>',
+    pill:    '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/>',
+    layers:  '<path d="M12 2 2 7l10 5 10-5z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/>',
+    report:  '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>'
+  };
+  function ic(n) { return '<svg class="phd-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; }
+  // which parts are folded is kept on the device
+  function dashOpen(k) { try { return localStorage.getItem('db_phfold_' + k) !== '0'; } catch (e) { return true; } }
+  function dashFold(k, open) { try { if (open) localStorage.removeItem('db_phfold_' + k); else localStorage.setItem('db_phfold_' + k, '0'); } catch (e) {} }
+  function dashProfit() { dash.profit = !dash.profit; var el = $('ph-dash'); if (el && dash.data) el.innerHTML = dashHtml(dash.data); }
+  /** A card of the dashboard opens the list behind its number. */
+  function alertGo(k) {
+    if (k === 'low' || k === 'out') { iState.tab = 'meds'; iState.q = ''; iState.f = k; App.navigateTo('ph-inventory'); }
+    else { xState.f = k; App.navigateTo('ph-expiry'); }
+  }
+  /** The barcode button: the camera where the browser can read barcodes, otherwise the search box (a scanner that types like a keyboard, or the number by hand). */
+  function dashScan() {
+    var inp = $('ph-dq'); if (!inp) return;
+    if (window.BarcodeDetector && navigator.mediaDevices) { camScan('ph-dq'); return; }
+    try { inp.scrollIntoView({ block: 'center' }); inp.focus(); } catch (e) {}
+    App.toast('এই ব্রাউজার ক্যামেরা দিয়ে বারকোড পড়তে পারে না। বারকোডের নম্বরটি উপরের ঘরে লিখুন, অথবা বারকোড স্ক্যানার দিয়ে স্ক্যান করুন।', 'warn', 6000);
+  }
+  var RECENT = { sales: 'বিক্রয়', purchases: 'ক্রয়', saleReturn: 'বিক্রয় ফেরত', purchaseReturn: 'ক্রয় ফেরত', adjustment: 'স্টক সংশোধন', damaged: 'নষ্ট মাল',
+                 expenses: 'খরচ', customerReceipt: 'টাকা গ্রহণ', supplierPayment: 'পরিশোধ', transfer: 'ট্রান্সফার', payments: 'পেমেন্ট' };
+  function dashHtml(d) {
+    var a = d && d.alerts, t = d && d.today, mo = d && d.monthly, an = d && d.analytics, staff = isStaff(), h = '';
+    function val(v) { return d ? mny(v) : '…'; }
+
+    // 1. what needs attention — each card opens its own list
+    function alertCard(cls, icon, label, n, sub, go, wide) {
+      return '<button type="button" class="phd-alert ' + (!d || !n ? 'zero' : cls) + (wide ? ' wide' : '') + '" data-go="' + go + '" onclick="Pharma.alertGo(\'' + go + '\')">' +
+        '<span class="phd-alert-t">' + ic(icon) + '<span>' + label + '</span></span><span class="phd-alert-n">' + (d ? n : '…') + '</span><span class="phd-alert-s">' + sub + '</span></button>';
+    }
+    h += '<div class="phd-sec"><div class="phd-h">গুরুত্বপূর্ণ সতর্কতা</div><div class="phd-alerts">' +
+      alertCard('bad', 'warn', 'মেয়াদ শেষ', a && a.expired.batches, 'ঔষধের ব্যাচ', 'expired') +
+      alertCard('warn', 'boxlow', 'স্টক কম', a && a.lowStock, 'ঔষধের আইটেম', 'low') +
+      alertCard('warn', 'clock', '৩০ দিনে মেয়াদ', a && a.d30.batches, 'ঔষধের ব্যাচ', 'd30') +
+      alertCard('bad', 'boxout', 'স্টক শেষ', a && a.outOfStock, 'ঔষধের আইটেম', 'out') +
+      alertCard('soft', 'cal', '৯০ দিনে মেয়াদ', a && a.d90.batches, 'ঔষধের ব্যাচ', 'd90', true) + '</div></div>';
+
+    // 2. today — the money on this screen can be hidden (the same switch as the report of the ordinary dashboard)
+    h += '<div class="phd-bar"><span class="phd-h">আজকের ব্যবসা</span><button type="button" class="btn btn-ghost btn-sm phd-eye" onclick="Pages.dashReport()">' +
+      '<span class="phd-eye-hide">🙈 রিপোর্ট লুকান</span><span class="phd-eye-show">👁 রিপোর্ট দেখান</span></button></div>' +
+      '<div class="phd-off form-hint">রিপোর্ট লুকানো আছে — টাকার অঙ্ক এই পর্দায় দেখানো হচ্ছে না।</div>';
+    var vs = t && t.vsYesterday !== null && t.vsYesterday !== undefined ? t.vsYesterday : null;
+    h += '<div class="phd-money"><div class="phd-today"><div class="phd-today-l">আজকের মোট বিক্রয়</div><div class="phd-today-v" id="phd-sales">' + val(t && t.sales) + '</div>' +
+      '<div class="phd-today-r"><span id="phd-count">আজ ' + (t ? t.salesCount : '…') + 'টি বিক্রয়</span>' +
+      (vs !== null ? '<span class="phd-badge' + (vs < 0 ? ' down' : '') + '">' + (vs > 0 ? '+' : (vs < 0 ? '−' : '')) + Math.abs(vs) + '% <small>গতকালের তুলনায়</small></span>' : '') + '</div>' +
+      '<div class="phd-today-2">' +
+      (t && t.grossProfit !== undefined ? '<button type="button" class="phd-today-c phd-profit" onclick="Pharma.dashProfit()" aria-pressed="' + (dash.profit ? 'true' : 'false') + '"><span>আজকের লাভ ' + (dash.profit ? '🙈' : '👁') + '</span>' +
+        '<b id="phd-profit">' + (dash.profit ? mny(t.grossProfit) : '••••••') + '</b></button>' : '') +
+      '<div class="phd-today-c"><span>আজকের ক্রয়</span><b id="phd-purchases">' + val(t && t.purchases) + '</b></div></div></div></div>';
+
+    // 3. this month — can be folded away
+    function fig(id, label, v, cls, go) {
+      return '<div class="phd-fig' + (go ? ' can-open' : '') + '"' + (go ? ' onclick="App.navigateTo(\'' + go + '\')"' : '') + '><div class="phd-fig-l">' + label + '</div><div class="phd-fig-v' + (cls ? ' ' + cls : '') + '" id="phd-m-' + id + '">' + v + '</div></div>';
+    }
+    var duesPage = staff ? 'dues' : 'payments', adminFigs = mo && mo.netProfit !== undefined;
+    h += '<details class="phd-fold phd-money" id="phd-month"' + (dashOpen('month') ? ' open' : '') + ' ontoggle="Pharma.dashFold(\'month\',this.open)"><summary>মাসের আর্থিক চিত্র</summary><div class="phd-figs">' +
+      fig('sales', 'মাসের বিক্রয়', val(mo && mo.sales), '', 'sales') + fig('purchases', 'মাসের ক্রয়', val(mo && mo.purchases), '', 'purchases') +
+      (adminFigs ? fig('gross', 'মাসের গ্রস প্রফিট', mny(mo.grossProfit), mo.grossProfit < 0 ? 'amount-dr' : '') : '') +
+      fig('expenses', 'মাসের খরচ', val(mo && mo.expenses), '', 'expenses') +
+      (adminFigs ? fig('net', 'মাসের নিট লাভ', mny(mo.netProfit), mo.netProfit < 0 ? 'amount-dr' : '') + fig('stock', 'মোট স্টক মূল্য', mny(mo.stockValue), '', 'ph-inventory') : '') +
+      fig('receivable', 'বকেয়া পাওনা (গ্রাহক)', val(mo && mo.receivable), '', duesPage) +
+      fig('payable', 'সরবরাহকারীর দেনা', val(mo && mo.payable), '', duesPage) + '</div>' +
+      (adminFigs ? '<div class="form-hint phd-note">নিট লাভ = গ্রস প্রফিট − খরচ − নষ্ট মাল। স্টকের মূল্য গড় ক্রয়মূল্যে ধরা — MRP-তে নয়।</div>' : '') + '</details>';
+
+    // 4. the things done most
+    function act(icon, label, js, cls) { return '<button type="button" class="phd-act' + (cls || '') + '" onclick="' + js + '"><span class="phd-act-i">' + ic(icon) + '</span><span class="phd-act-l">' + label + '</span></button>'; }
+    h += '<div class="phd-sec"><div class="phd-h">দ্রুত কাজ</div><div class="phd-acts">' +
+      act('cart', 'নতুন বিক্রয়', "Pages.newForm('sales')", ' main') + act('barcode', 'বারকোড স্ক্যান', 'Pharma.dashScan()') + act('scan', 'চালান স্ক্যান (AI)', "App.navigateTo('ph-scan')") +
+      act('truck', 'নতুন ক্রয়', "Pages.newForm('purchases')") + act('pill', 'নতুন ঔষধ', 'Pages.productForm()') + act('layers', 'ইনভেন্টরি', "App.navigateTo('ph-inventory')") +
+      (staff ? act('report', 'রিপোর্ট', "App.navigateTo('reports')") : '') + '</div></div>';
+
+    // 5. the analysis — drawn with the charts the other pages use
+    if (an) {
+      var V = ui().visual, body = '';
+      body += V({ type: 'bars', title: 'বিক্রয়ের ধারা — গত ৭ দিন', items: an.trend.map(function (x) { return { label: x.date.substring(8, 10) + '/' + x.date.substring(5, 7), value: Math.max(0, x.sales) }; }) });
+      var ranked = function (title, list, sub, empty) {
+        var max = list.length ? list[0].amount : 0;
+        return '<div class="ps-top"><div class="ps-top-h">' + title + '</div>' + (list.length ? list.map(function (x, n) {
+          return '<div class="ps-line"><span class="ps-rank">' + (n + 1) + '</span><span class="ps-name">' + esc(x.name) + ' <em>' + sub(x) + '</em><span class="ps-bar"><span style="width:' + (max > 0 ? Math.max(2, Math.round(x.amount / max * 100)) : 0) + '%"></span></span></span>' +
+            '<span class="ps-amt">' + mny(x.amount) + '</span></div>'; }).join('') : '<div class="form-hint">' + empty + '</div>') + '</div>';
+      };
+      body += '<div class="ps-tops">' +
+        ranked('সবচেয়ে বেশি বিক্রীত ঔষধ — এই মাস', an.topMedicines, function (x) { return App.fmtQty(x.qty, x.unit) + (x.profit !== undefined ? ' · লাভ ' + mny(x.profit) : ''); }, 'এই মাসে এখনো কোনো বিক্রয় নেই।') +
+        ranked('শীর্ষ কোম্পানি — এই মাসের বিক্রয়ে', an.topCompanies, function (x) { return x.items + 'টি ঔষধ'; }, 'বিক্রীত ঔষধগুলোতে কোম্পানির নাম লেখা নেই।') + '</div>';
+      var line = function (label, v, cls) { return '<div class="phd-kv"><span>' + label + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</b></div>'; };
+      var st = an.stock;
+      body += '<div class="ps-tops"><div class="ps-top"><div class="ps-top-h">ইনভেন্টরির মূল্যায়ন</div>' + line('তালিকার ঔষধ', st.medicines + 'টি') + line('স্টকে আছে', st.inStock + 'টি') + line('স্টক শেষ', st.outOfStock + 'টি') +
+        (st.value !== undefined ? line('স্টকের মূল্য (গড় ক্রয়মূল্যে)', mny(st.value)) + line('মেয়াদোত্তীর্ণ স্টকের মূল্য', mny(st.expiredValue), st.expiredValue > 0 ? 'amount-dr' : '') + line('৯০ দিনে মেয়াদ শেষ হবে — মূল্য', mny(st.soonValue)) : '') + '</div>' +
+        (adminFigs ? '<div class="ps-top"><div class="ps-top-h">লাভের বিশ্লেষণ — এই মাস</div>' + line('বিক্রয়', mny(mo.sales)) + line('গ্রস প্রফিট' + (an.margin !== null && an.margin !== undefined ? ' (' + an.margin + '%)' : ''), mny(mo.grossProfit)) +
+          line('খরচ', '− ' + mny(mo.expenses)) + line('নষ্ট মাল', '− ' + mny(mo.damaged)) + line('নিট লাভ', mny(mo.netProfit), mo.netProfit < 0 ? 'amount-dr' : 'amount-cr') + '</div>' : '') + '</div>';
+      if (an.movement) {
+        var mv = an.movement;
+        body += V({ type: 'flow', title: 'স্টকের নড়াচড়া — এই মাস (ক্রয়মূল্যে)', items: [{ label: 'ক্রয় ও বিক্রয়', inn: mv.purchased, out: mv.sold }, { label: 'ফেরত', inn: mv.customerReturns, out: mv.supplierReturns },
+          { label: 'সংশোধন ও নষ্ট মাল', inn: mv.adjustedIn, out: mv.adjustedOut + mv.damaged }] });
+      }
+      h += '<details class="phd-fold phd-money" id="phd-analytics"' + (dashOpen('analytics') ? ' open' : '') + ' ontoggle="Pharma.dashFold(\'analytics\',this.open)"><summary>ফার্মেসি বিশ্লেষণ</summary><div class="phd-an">' + body + '</div></details>';
+    }
+
+    // 6. what was done last
+    if (d) {
+      var canOpen = { sales: 1, purchases: 1, stock: 1, expenses: 1, payments: 1, returns: staff ? 1 : 0 };
+      h += '<div class="phd-sec" id="phd-recent"><div class="phd-h">সাম্প্রতিক কার্যক্রম</div>' + (d.recent.length ? d.recent.slice(0, 8).map(function (r) {
+        var right = r.type === 'stock' ? (r.qty > 0 ? '+' : '−') + App.fmtQty(Math.abs(r.qty), r.unit) : mny(r.amount);
+        return ui().row(canOpen[r.type] ? "App.navigateTo('" + r.type + "')" : '', ' phd-row', '<span class="phd-kind">' + (RECENT[r.kind] || RECENT[r.type] || '') + '</span> ' + esc(r.title || ''),
+          dshow(r.date) + ' · ' + esc(r.id) + (r.ref ? ' · চালান ' + esc(r.ref) : '') + (r.note ? ' · ' + esc(r.note) : ''), right);
+      }).join('') : '<div class="empty">এখনো কোনো লেনদেন নেই।</div>') + '</div>';
+    }
+    return h;
+  }
+  // The four cards and three buttons of before this dashboard: still drawn when the script is older than this screen.
   function dashCards(e) {
     var s = e ? e.summary : null, low = e ? e.low.length : 0;
     function card(cls, icon, label, n, page) {
@@ -21717,7 +22132,8 @@ var Pharma = (function () {
   }
 
   // ── inventory ───────────────────────────────────────────────
-  var iState = { tab: 'meds', q: '' };
+  var iState = { tab: 'meds', q: '', f: '' };          // f: '' all · 'low' running low · 'out' out of stock (the dashboard's cards open these)
+  var INV_FILTER = { low: function (x) { return x.low; }, out: function (x) { return !(x.qty > 0); } };
   function loadInventory() {
     var b = box('ph-inventory');
     loadInv(function (r) {
@@ -21727,11 +22143,18 @@ var Pharma = (function () {
         '<button class="ps-tab' + (iState.tab === 'others' ? ' on' : '') + '" onclick="Pharma.invTab(\'others\')">মিলানো হয়নি (' + r.others.length + ')</button></span>' +
         ui().expBtn('ph-inventory', 'pharmainventory') + '<button class="btn btn-outline btn-sm" onclick="Pharma.multiGo()">☑ ডাটাবেজ থেকে</button>' +
         '<button class="btn btn-primary btn-sm" onclick="Pages.productForm()">＋ নতুন ঔষধ</button></div>' +
+        (iState.tab === 'meds' ? '<div class="ph-chips ph-filters" id="ph-ifilter">' + [['', 'সব', r.items.length], ['low', 'কম স্টক', r.items.filter(INV_FILTER.low).length], ['out', 'স্টক শেষ', r.items.filter(INV_FILTER.out).length]].map(function (f) {
+          return '<button type="button" class="ph-chip' + (iState.f === f[0] ? ' on' : '') + '" data-f="' + f[0] + '" onclick="Pharma.invFilter(\'' + f[0] + '\')">' + f[1] + ' <span>' + f[2] + '</span></button>'; }).join('') + '</div>' : '') +
         '<input type="search" id="ph-iq" class="field-input" placeholder="নাম, জেনেরিক বা বারকোড দিয়ে খুঁজুন" value="' + esc(iState.q) + '" oninput="Pharma.invType()" style="margin-bottom:10px"><div id="ph-ilist"></div>';
       invDraw();
     }, b);
   }
   function invTab(t) { iState.tab = t; loadInventory(); }
+  function invFilter(f) {
+    iState.f = f; var bar = $('ph-ifilter');
+    if (bar) Array.prototype.forEach.call(bar.children, function (b) { b.classList.toggle('on', b.getAttribute('data-f') === f); });
+    invDraw();
+  }
   function invType() { iState.q = $('ph-iq').value; invDraw(); }
   function invDraw() {
     var el = $('ph-ilist'); if (!el || !inv) return;
@@ -21742,13 +22165,14 @@ var Pharma = (function () {
         (o.length ? o.map(function (x) { return ui().row("Pharma.matchOpen('" + x.variantId + "')", '', esc(x.name), esc(x.category), App.fmtQty(x.qty, x.unit), isStaff() ? 'মিলান →' : ''); }).join('') : '<div class="empty">সব পণ্য মিলানো আছে।</div>');
       return;
     }
-    var list = inv.items.filter(function (x) { return !q || (x.name + ' ' + x.generic + ' ' + x.manufacturer + ' ' + x.barcode).toLowerCase().indexOf(q) >= 0; });
+    var keep = INV_FILTER[iState.f];
+    var list = inv.items.filter(function (x) { return (!keep || keep(x)) && (!q || (x.name + ' ' + x.generic + ' ' + x.manufacturer + ' ' + x.barcode).toLowerCase().indexOf(q) >= 0); });
     el.innerHTML = list.length ? list.map(function (x) {
       var chips = (x.expired > 0 ? '<span class="due-chip">মেয়াদোত্তীর্ণ ' + App.fmtQty(x.expired, '') + '</span> ' : '') + (x.soon > 0 ? '<span class="ph-soon">শীঘ্রই মেয়াদ শেষ</span> ' : '') + (x.low ? '<span class="ph-soon">কম স্টক</span>' : '');
       return '<div class="list-row" onclick="Pharma.itemOpen(\'' + x.variantId + '\')"><div><div class="lr-title">' + esc(x.name) + '</div><div class="lr-sub">' +
         esc([x.generic, x.manufacturer].filter(function (y) { return y; }).join(' · ') || x.category) + (x.nearest ? ' · মেয়াদ ' + mshow(x.nearest) : '') + (x.mrp ? ' · MRP ' + mny(x.mrp) : '') + '</div>' + (chips ? '<div class="ph-chipline">' + chips + '</div>' : '') + '</div>' +
         '<div class="lr-side"><div class="amount">' + App.fmtQty(x.qty, x.unit) + '</div><div class="ph-mini">' + (x.batches ? x.batches + ' ব্যাচ' : 'ব্যাচ নেই') + '</div></div></div>';
-    }).join('') : '<div class="empty">' + (inv.items.length ? 'মিল পাওয়া যায়নি।' : 'এখনো কোনো ঔষধ নেই। «ঔষধ খুঁজুন» থেকে এক ট্যাপে যোগ করুন, অথবা «চালান স্ক্যান» দিয়ে ক্রয়ের চালান থেকে তুলুন।') + '</div>';
+    }).join('') : '<div class="empty">' + (inv.items.length ? (keep && !q ? (iState.f === 'low' ? 'কোনো ঔষধের স্টক কম নয়। 👍' : 'কোনো ঔষধের স্টক শেষ হয়নি। 👍') : 'মিল পাওয়া যায়নি।') : 'এখনো কোনো ঔষধ নেই। «ঔষধ খুঁজুন» থেকে এক ট্যাপে যোগ করুন, অথবা «চালান স্ক্যান» দিয়ে ক্রয়ের চালান থেকে তুলুন।') + '</div>';
   }
   function invItem(vid) { var hit = null; ((inv && inv.items) || []).forEach(function (x) { if (x.variantId === vid) hit = x; }); return hit; }
   function batchLine(b, canWrite) {
@@ -21826,15 +22250,23 @@ var Pharma = (function () {
 
   // ── expiry ──────────────────────────────────────────────────
   var BUCKET = { expired: ['⛔ মেয়াদোত্তীর্ণ', 'bad'], d30: ['৩০ দিনের মধ্যে শেষ', 'warn'], d60: ['৩১–৬০ দিনের মধ্যে', 'soft'], d90: ['৬১–৯০ দিনের মধ্যে', 'soft'] };
+  var xState = { f: '' };                           // '' everything · 'expired' · 'd30' within 30 days · 'd90' within 90 days (those within 30 too)
+  var EXP_SHOW = { expired: ['expired'], d30: ['d30'], d90: ['d30', 'd60', 'd90'] };
+  function expFilter(f) { xState.f = f; loadExpiry(); }
   function loadExpiry() {
     var b = box('ph-expiry'); loading(b);
     App.call('getPharmaExpiry', [], function (r) {
+      var show = EXP_SHOW[xState.f] || ['expired', 'd30', 'd60', 'd90'];
       var s = r.summary, h = '<div class="stat-grid">' + ['expired', 'd30', 'd60', 'd90'].map(function (k) {
         return '<div class="stat' + (s[k].n ? ' ph-stat-' + BUCKET[k][1] : '') + '"><div class="stat-label">' + BUCKET[k][0] + '</div><div class="stat-val">' + s[k].n + ' ব্যাচ</div>' + (s[k].value !== undefined ? '<div class="ph-mini">' + mny(s[k].value) + '</div>' : '') + '</div>';
-      }).join('') + '</div><div class="pg-bar"><span class="pg-note">আজ ' + dshow(r.today) + ' · যে ব্যাচের মেয়াদ আগে শেষ, সেটি উপরে</span>' + ui().expBtn('ph-expiry', 'pharmaexpiry') + '</div>';
-      ['expired', 'd30', 'd60', 'd90'].forEach(function (k) {
+      }).join('') + '</div><div class="pg-bar"><span class="pg-note">আজ ' + dshow(r.today) + ' · যে ব্যাচের মেয়াদ আগে শেষ, সেটি উপরে</span>' + ui().expBtn('ph-expiry', 'pharmaexpiry') + '</div>' +
+        '<div class="ph-chips ph-filters" id="ph-xfilter">' + [['', 'সব', s.expired.n + s.d30.n + s.d60.n + s.d90.n], ['expired', 'মেয়াদোত্তীর্ণ', s.expired.n], ['d30', '৩০ দিনের মধ্যে', s.d30.n], ['d90', '৯০ দিনের মধ্যে', s.d30.n + s.d60.n + s.d90.n]].map(function (f) {
+          return '<button type="button" class="ph-chip' + (xState.f === f[0] ? ' on' : '') + '" data-f="' + f[0] + '" onclick="Pharma.expFilter(\'' + f[0] + '\')">' + f[1] + ' <span>' + f[2] + '</span></button>'; }).join('') + '</div>';
+      var shown = 0;
+      show.forEach(function (k) {
         var rows = r.rows.filter(function (x) { return x.bucket === k; });
         if (!rows.length) return;
+        shown += rows.length;
         h += '<div class="card"><div class="card-title">' + BUCKET[k][0] + ' (' + rows.length + ')</div>' + rows.map(function (x) {
           return '<div class="party-line"><span><b>' + esc(x.name) + '</b><br><span class="tx-party">ব্যাচ ' + esc(x.batchNo || '—') + ' · মেয়াদ ' + mshow(x.expiry) + ' · ' +
             (x.daysLeft < 0 ? (-x.daysLeft) + ' দিন আগে শেষ' : x.daysLeft + ' দিন বাকি') + (x.value !== undefined ? ' · ' + mny(x.value) : '') + '</span></span>' +
@@ -21842,7 +22274,8 @@ var Pharma = (function () {
         }).join('') + (k === 'expired' ? '<div class="form-hint">মেয়াদোত্তীর্ণ ব্যাচ বিক্রি করা যায় না। «বাদ দিন» চাপলে তা স্টক থেকে বেরিয়ে "নষ্ট মাল" হিসেবে হিসাবে ওঠে' + (isAdmin() ? '' : ' (প্রশাসক করতে পারেন)') + '।</div>' : '') + '</div>';
       });
       if (!r.rows.length) h += '<div class="empty">আগামী ' + r.soonDays + ' দিনের মধ্যে কোনো ব্যাচের মেয়াদ শেষ হচ্ছে না। 👍</div>';
-      if (r.low.length) h += '<div class="card"><div class="card-title">📉 কম স্টক (' + r.low.length + ')</div>' + r.low.map(function (x) {
+      else if (!shown) h += '<div class="empty">' + (xState.f === 'expired' ? 'মেয়াদোত্তীর্ণ কোনো ব্যাচ স্টকে নেই। 👍' : 'এই সময়ের মধ্যে কোনো ব্যাচের মেয়াদ শেষ হচ্ছে না। 👍') + '</div>';
+      if (r.low.length && !xState.f) h += '<div class="card"><div class="card-title">📉 কম স্টক (' + r.low.length + ')</div>' + r.low.map(function (x) {
         return '<div class="party-line"><span>' + esc(x.name) + ' <span class="tx-party">ন্যূনতম ' + App.fmtQty(x.minStock, x.unit) + '</span></span><span class="amount amount-dr">' + App.fmtQty(x.qty, x.unit) + '</span></div>'; }).join('') + '</div>';
       b.innerHTML = h;
     }, function (err) { b.innerHTML = '<div class="msg-error">' + esc((err && err.message) || '') + '</div>'; });
@@ -22785,7 +23218,7 @@ var Pharma = (function () {
   function enter(pageId) { var f = LOADERS[pageId]; if (f) f(); }
 
   return {
-    nav: nav, navTop: navTop, title: title, enter: enter, reset: reset, dashAlert: dashAlert, dashMore: dashMore, sell: sell,
+    nav: nav, navTop: navTop, title: title, enter: enter, reset: reset, dashAlert: dashAlert, dashMore: dashMore, sell: sell, alertGo: alertGo, dashScan: dashScan, dashProfit: dashProfit, dashFold: dashFold, invFilter: invFilter, expFilter: expFilter,
     multiOn: multiOn, multiOff: multiOff, multiTick: multiTick, multiAdd: multiAdd, multiGo: multiGo,
     keyPlan: keyPlan, keyMake: keyMake, keyCopy: keyCopy, keyCancel: keyCancel, keyGive: keyGive, keyRevoke: keyRevoke, keyDevice: keyDevice,
     listFields: listFields, listHook: listHook, listCollect: listCollect, listed: listed,
