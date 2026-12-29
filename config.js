@@ -5,7 +5,7 @@ window.DB_CONFIG = {
   clientId: '1044243167469-2b4dtp86dvoruph71j6c4pvhtdsnhchn.apps.googleusercontent.com',
 
   // Apps Script > Deploy > Manage deployments > your "API Executable" > Deployment ID
-  deploymentId: 'AKfycbwslMFWe9S0emKOveHCq1L9JuQ1vbVyR4xowMhWSSxnR0NdoWgB4r3aHGVTF-gRFyAa'
+  deploymentId: 'AKfycbxVrayM9YS48WhQdyN2eSaCO0AORICdBDoIHnn9TXz7tY6yaDzcaIv90PbBh4dok3av'
 
   // Optional. Leave these out and the app uses what is written here.
   // instant: true            — every page opens from the device at once; the server is talked to behind the scenes
