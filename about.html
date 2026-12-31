@@ -34,6 +34,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--amber-500); out
 .inf-dl > div { padding: 9px 0; border-top: 1px solid var(--green-100); } .inf-dl > div:first-child { border-top: 0; padding-top: 0; } .inf-dl > div:last-child { padding-bottom: 0; }
 .inf-dl dt { font-weight: 700; font-size: 14px; } .inf-dl dd { margin: 0; color: var(--text-600); }
 @media (min-width: 640px) { .inf-body { padding-top: 28px; } .inf-card { padding: 20px 22px; } .inf-dl > div { display: grid; grid-template-columns: 190px 1fr; gap: 16px; } .inf-dl dt { line-height: 1.7; } }
+.inf-tb { width: 100%; border-collapse: collapse; margin: 4px 0 12px; font-size: 14px; line-height: 1.55; }
+.inf-tb th, .inf-tb td { text-align: left; vertical-align: top; padding: 9px 10px 9px 0; border-top: 1px solid var(--green-100); } .inf-tb td { color: var(--text-600); } .inf-tb td b { color: var(--text-900); }
+.inf-tb tr:first-child th { border-top: 0; font-size: 13px; color: var(--green-800); } .inf-tb tr > :nth-child(1) { width: 40%; } .inf-tb tr > :nth-child(2) { width: 22%; }
+@media (max-width: 520px) { .inf-tb, .inf-tb tbody, .inf-tb tr, .inf-tb th, .inf-tb td { display: block; width: auto !important; } .inf-tb tr:first-child { display: none; } .inf-tb tr { padding: 9px 0; border-top: 1px solid var(--green-100); } .inf-tb tr:nth-child(2) { border-top: 0; padding-top: 2px; } .inf-tb th, .inf-tb td { border: 0; padding: 0; } .inf-tb td::before { content: attr(data-h) ": "; } }
 
 </style>
 <script>
