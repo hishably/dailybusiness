@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About — Daily Business</title>
+<meta name="description" content="Daily Business keeps the accounts of a shop or small business in Bangla and English, in your own Google Drive.">
+<meta name="theme-color" content="#1B5E20">
+<link rel="icon" type="image/png" href="icons/icon-32.png">
+<style>
+:root { --green-800: #1B5E20; --green-700: #2E7D32; --green-100: #E8F5E9; --amber-500: #E8A020; --text-900: #1A2E1A; --text-600: #4A6B4A; --border: #D0E8D0; --white: #FFFFFF; --r-md: 14px; --shadow-sm: 0 1px 4px rgba(27,62,27,.10); }
+* { box-sizing: border-box; }
+body { margin: 0; background: #F3F7F3; font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+.top { position: sticky; top: 0; z-index: 5; background: var(--green-800); color: #fff; }
+.top-in { max-width: 720px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.top nav { display: flex; gap: 4px; } .top nav a { color: #fff; opacity: .8; text-decoration: none; padding: 7px 10px; border-radius: 8px; font-size: 14px; font-weight: 600; } .top nav a.on { opacity: 1; background: rgba(255,255,255,.16); }
+.lang { display: none; border: 1px solid rgba(255,255,255,.45); background: none; color: #fff; font: inherit; font-size: 13px; font-weight: 600; border-radius: 8px; padding: 6px 12px; cursor: pointer; white-space: nowrap; } .js .lang { display: block; }
+.js [data-l] { display: none; } .js.en [data-l="en"], .js.bn [data-l="bn"] { display: block; } .js.en nav [data-l="en"], .js.bn nav [data-l="bn"] { display: inline-block; } .js.en .foot [data-l="en"], .js.bn .foot [data-l="bn"] { display: inline; }
+.foot { max-width: 720px; margin: 0 auto; padding: 0 16px 40px; font-size: 13px; color: var(--text-600); } .foot a { color: var(--green-700); font-weight: 600; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--amber-500); outline-offset: 2px; }
+.inf-body { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; color: var(--text-900); font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
+.inf-hero { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.inf-hero img { width: 60px; height: 60px; border-radius: 14px; flex: none; box-shadow: var(--shadow-sm); }
+.inf-body h1 { margin: 0; font-size: 23px; line-height: 1.35; font-weight: 700; }
+.inf-lead { color: var(--text-600); margin: 0 0 14px; }
+.inf-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-md); padding: 16px; margin: 0 0 12px; scroll-margin-top: 72px; }
+.inf-card h2 { margin: 0 0 8px; font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--green-800); }
+.inf-card h3 { margin: 16px 0 2px; font-size: 15px; font-weight: 700; }
+.inf-card p { margin: 0 0 8px; } .inf-card > :last-child { margin-bottom: 0; }
+.inf-card ul { margin: 0 0 8px; padding-left: 20px; } .inf-card li { margin: 0 0 6px; } .inf-card li:last-child { margin-bottom: 0; }
+.inf-card li.inf-n { list-style: none; margin-left: -20px; }
+.inf-body a { color: var(--green-700); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.inf-dl { margin: 0 0 8px; }
+.inf-dl > div { padding: 9px 0; border-top: 1px solid var(--green-100); } .inf-dl > div:first-child { border-top: 0; padding-top: 0; } .inf-dl > div:last-child { padding-bottom: 0; }
+.inf-dl dt { font-weight: 700; font-size: 14px; } .inf-dl dd { margin: 0; color: var(--text-600); }
+@media (min-width: 640px) { .inf-body { padding-top: 28px; } .inf-card { padding: 20px 22px; } .inf-dl > div { display: grid; grid-template-columns: 190px 1fr; gap: 16px; } .inf-dl dt { line-height: 1.7; } }
+
+</style>
+<script>
+(function (d) {
+  var l = ''; try { l = (/[?&]lang=(en|bn)\b/.exec(location.search) || [])[1] || localStorage.getItem('db_lang') || ''; } catch (e) {}
+  if (/^#bn-/.test(location.hash)) l = 'bn';
+  if (l !== 'en' && l !== 'bn') l = /^bn/i.test(navigator.language || '') ? 'bn' : 'en';
+  d.className = 'js ' + l; d.lang = l;
+})(document.documentElement);
+</script>
+</head>
+<body>
+<header class="top"><div class="top-in"><nav><a href="about.html" class="on" aria-current="page" data-l="en">About</a><a href="about.html" class="on" aria-current="page" data-l="bn">অ্যাপ সম্পর্কে</a><a href="privacy.html" data-l="en">Privacy Policy</a><a href="privacy.html" data-l="bn">গোপনীয়তা নীতি</a></nav><button type="button" class="lang" id="lang"></button></div></header>
+<main>
+<article class="inf-body" data-l="en" lang="en"><div class="inf-hero"><img src="icons/icon-192.png" alt=""><h1>About Daily Business</h1></div><p class="inf-lead">Daily Business keeps the accounts of a shop or a small business in Bangla and English: sales, purchases, stock, dues, expenses and profit — on a phone or a computer.</p><section class="inf-card"><h2>What it does</h2><ul><li><b>Buying and selling</b> — sales, purchases, returns, and an invoice to print, download or share</li><li><b>Stock</b> — what is left, what is running low, what the stock is worth</li><li><b>Dues and money</b> — who owes you, whom you owe, and the balance of cash, bank and mobile accounts</li><li><b>Reports</b> — income and expenses, profit by product, export to Excel, CSV and PDF</li><li><b>More when you need it</b> — employees and salary, services and job cards, couriers, investors, several businesses, and a Pharmacy section with batches and expiry dates</li></ul></section><section class="inf-card"><h2>Your accounts are yours</h2><p>Your business records are kept in your own Google Drive, in the folder <b>Daily Business</b>. The app also keeps a copy on your device so that it opens quickly and works without internet. Backups go to the same Drive.</p><p>The <a href="privacy.html" data-info="privacy">Privacy Policy</a> says exactly what is kept, where, and how to delete it.</p></section><section class="inf-card"><h2>Medicine information</h2><p>The Pharmacy section shows medicine names, groups and label information for reference. It is <b>not medical advice</b> and does not replace a doctor or a pharmacist.</p><ul><li>Names, generics and manufacturers: DGDA drug register (Directorate General of Drug Administration, Bangladesh), through the DGHS terminology server</li><li><a href="https://data.mendeley.com/datasets/zhtvkny53n/1" target="_blank" rel="noopener">Medicinal Products in Bangladesh</a>, Rahman &amp; Khan, University of Dhaka — Mendeley Data, licence CC BY 4.0. The list was matched and corrected for use in this app</li><li>Label information: <a href="https://open.fda.gov/apis/drug/label/" target="_blank" rel="noopener">openFDA</a>, US Food and Drug Administration</li><li>Medicine groups: <a href="https://lhncbc.nlm.nih.gov/RxNav/APIs/RxClassAPIs.html" target="_blank" rel="noopener">RxClass</a>, US National Library of Medicine</li></ul><p>These organisations have not reviewed or approved this app.</p></section><section class="inf-card"><h2>Developer and contact</h2><dl class="inf-dl"><div><dt>Developer</dt><dd>MD. MAHMUDUL HASAN</dd></div><div><dt>Email</dt><dd><a href="mailto:hishably.mahmud@gmail.com">hishably.mahmud@gmail.com</a></dd></div><div><dt>Version</dt><dd>1.0</dd></div></dl><p>Write to this address with a question, a problem or a suggestion.</p></section><section class="inf-card"><h2>Third-party software</h2><p>The barcode reader uses ZXing, under the Apache License 2.0. Google Drive, Google Play and Gemini are trademarks of Google LLC. Daily Business is an independent app and is not made or endorsed by Google.</p></section></article>
+<article class="inf-body" data-l="bn" lang="bn"><div class="inf-hero"><img src="icons/icon-192.png" alt=""><h1>Daily Business সম্পর্কে</h1></div><p class="inf-lead">Daily Business দোকান ও ছোট ব্যবসার হিসাব রাখার অ্যাপ। বিক্রয়, ক্রয়, স্টক, দেনা-পাওনা, খরচ ও লাভ — সব এক জায়গায়, বাংলা ও ইংরেজিতে, মোবাইল বা কম্পিউটারে।</p><section class="inf-card"><h2>কী কী করা যায়</h2><ul><li><b>বেচাকেনা</b> — বিক্রয়, ক্রয়, ফেরত; চালান প্রিন্ট, ডাউনলোড ও শেয়ার</li><li><b>স্টক</b> — কী কতটুকু আছে, কোনটি কমে এসেছে, মোট মূল্য কত</li><li><b>দেনা-পাওনা ও টাকা</b> — কে কত দেবে, কাকে কত দিতে হবে; নগদ, ব্যাংক ও মোবাইল হিসাবের ব্যালেন্স</li><li><b>রিপোর্ট</b> — আয়-ব্যয়, পণ্য অনুযায়ী লাভ; Excel, CSV ও PDF-এ এক্সপোর্ট</li><li><b>প্রয়োজনে আরও</b> — কর্মচারী ও বেতন, সেবা ও জব কার্ড, কুরিয়ার, বিনিয়োগকারী, একাধিক ব্যবসা, এবং ব্যাচ ও মেয়াদসহ ফার্মেসি</li></ul></section><section class="inf-card"><h2>আপনার হিসাব আপনারই</h2><p>ব্যবসার হিসাব থাকে আপনার নিজের Google Drive-এ, <b>Daily Business</b> নামের ফোল্ডারে। দ্রুত খোলার জন্য এবং ইন্টারনেট ছাড়া কাজ করার জন্য একটি কপি আপনার ডিভাইসেও থাকে। ব্যাকআপও একই Drive-এ জমা হয়।</p><p>কোন তথ্য কোথায় থাকে এবং কীভাবে মুছবেন, তা <a href="privacy.html" data-info="privacy">গোপনীয়তা নীতি</a>-তে লেখা আছে।</p></section><section class="inf-card"><h2>ঔষধের তথ্য</h2><p>ফার্মেসি বিভাগের ঔষধের নাম, গ্রুপ ও লেবেলের তথ্য শুধু রেফারেন্সের জন্য। এটি <b>চিকিৎসা পরামর্শ নয়</b> এবং ডাক্তার বা ফার্মাসিস্টের বিকল্প নয়।</p><ul><li>নাম, জেনেরিক ও প্রস্তুতকারক: ঔষধ প্রশাসন অধিদপ্তরের (DGDA) নিবন্ধন তালিকা, DGHS-এর টার্মিনোলজি সার্ভার থেকে</li><li><a href="https://data.mendeley.com/datasets/zhtvkny53n/1" target="_blank" rel="noopener">Medicinal Products in Bangladesh</a>, Rahman ও Khan, ঢাকা বিশ্ববিদ্যালয় — Mendeley Data, লাইসেন্স CC BY 4.0। এই অ্যাপের জন্য তালিকাটি মিলিয়ে সংশোধন করা হয়েছে</li><li>লেবেলের তথ্য: <a href="https://open.fda.gov/apis/drug/label/" target="_blank" rel="noopener">openFDA</a>, যুক্তরাষ্ট্রের FDA</li><li>ঔষধের গ্রুপ: <a href="https://lhncbc.nlm.nih.gov/RxNav/APIs/RxClassAPIs.html" target="_blank" rel="noopener">RxClass</a>, US National Library of Medicine</li></ul><p>এই প্রতিষ্ঠানগুলো অ্যাপটি পর্যালোচনা বা অনুমোদন করেনি।</p></section><section class="inf-card"><h2>ডেভেলপার ও যোগাযোগ</h2><dl class="inf-dl"><div><dt>ডেভেলপার</dt><dd>MD. MAHMUDUL HASAN</dd></div><div><dt>ইমেইল</dt><dd><a href="mailto:hishably.mahmud@gmail.com">hishably.mahmud@gmail.com</a></dd></div><div><dt>সংস্করণ</dt><dd>1.0</dd></div></dl><p>কোনো প্রশ্ন, সমস্যা বা পরামর্শ থাকলে এই ঠিকানায় লিখুন।</p></section><section class="inf-card"><h2>অন্যদের সফটওয়্যার</h2><p>বারকোড পড়তে ZXing ব্যবহার করা হয়েছে (Apache License 2.0)। Google Drive, Google Play ও Gemini হলো Google LLC-এর ট্রেডমার্ক। Daily Business একটি স্বতন্ত্র অ্যাপ; এটি Google-এর তৈরি বা অনুমোদিত নয়।</p></section></article>
+</main>
+<footer class="foot"><a href="./"><span data-l="en">Open Daily Business</span> <span data-l="bn">Daily Business খুলুন</span></a></footer>
+<script>
+(function (d) {
+  var b = document.getElementById('lang'), T = {"en": "About", "bn": "অ্যাপ সম্পর্কে"};
+  function draw() { var l = d.lang; b.textContent = l === 'en' ? 'বাংলা' : 'English'; document.title = T[l] + ' — Daily Business'; }
+  function go() {                                   // an address like privacy.html#delete leads to that section in the language shown
+    var h = location.hash.replace(/^#(bn-)?/, ''); if (!h) return;
+    var e = document.getElementById((d.lang === 'bn' ? 'bn-' : '') + h); if (e) e.scrollIntoView();
+  }
+  b.onclick = function () { var l = d.lang === 'en' ? 'bn' : 'en'; d.lang = l; d.className = 'js ' + l; draw(); window.scrollTo(0, 0); };
+  draw(); go();
+})(document.documentElement);
+</script>
+</body>
+</html>
