@@ -1,7 +1,7 @@
 // Daily Business — keeps the app itself (this website's own files) on the device, so that it opens
 // without internet. It never touches the calls to Google or to the server: those go straight out.
 // tools/build_web.py writes this file into the website folder and stamps it with the version of the page.
-var VERSION = '29ad72fa6185';
+var VERSION = 'c850d9787ff9';
 var SHELL = 'db-shell-' + VERSION, FONTS = 'db-fonts-1';
 var FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icons/icon-32.png', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
              'about.html', 'privacy.html', 'zxing.min.js'];        // the barcode reader for browsers that have none of their own (kept, so the scanner also works offline)
